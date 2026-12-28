@@ -3,6 +3,7 @@
 FastAPI + אתר סטטי בעמוד אחד. הזמנות נשמרות ב-SQLite מקומי.
 אין סודות בקוד; קונפיגורציה מ-env בלבד (NEY_DB_PATH, PORT).
 """
+import asyncio
 import json
 import os
 import secrets
@@ -16,14 +17,24 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from app.catalog import CATEGORIES, PRODUCTS, PRODUCT_BY_ID, SUPPLIERS
+from app.regions import (COUNTRIES, client_ip, convert, detect_country,
+                         lookup_country_by_ip, region_info, shipping_for,
+                         valid_country_code)
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
-FREE_SHIPPING_FROM = 500
-SHIPPING_COST = 39
 
 app = FastAPI(title="NEY — חנות יוקרה דיגיטלית", version="1.0.0")
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return response
 
 
 def db_path() -> Path:
@@ -53,10 +64,17 @@ def get_db() -> sqlite3.Connection:
             subtotal_ils INTEGER NOT NULL,
             shipping_ils INTEGER NOT NULL,
             total_ils INTEGER NOT NULL,
-            status TEXT NOT NULL DEFAULT 'new'
+            status TEXT NOT NULL DEFAULT 'new',
+            country TEXT NOT NULL DEFAULT 'IL',
+            currency TEXT NOT NULL DEFAULT 'ILS'
         )
         """
     )
+    cols = {row[1] for row in conn.execute("PRAGMA table_info(orders)")}
+    if "country" not in cols:
+        conn.execute("ALTER TABLE orders ADD COLUMN country TEXT NOT NULL DEFAULT 'IL'")
+    if "currency" not in cols:
+        conn.execute("ALTER TABLE orders ADD COLUMN currency TEXT NOT NULL DEFAULT 'ILS'")
     conn.commit()
     return conn
 
@@ -83,9 +101,56 @@ async def health() -> dict:
     return {"status": "ok", "service": "NEY", "version": "1.0.0"}
 
 
+@app.get("/region")
+async def region(request: Request) -> dict:
+    """מדינת המשתמש: כותרות CDN קודם, אחרת lookup לפי IP למדינה בלבד,
+    אחרת Accept-Language, אחרת ישראל. ה-IP לא נשמר, לא נרשם ולא מוחזר."""
+    code, source = detect_country(request.headers)
+    if source in ("default", "accept_language"):
+        host = request.client.host if request.client else None
+        ip = client_ip(request.headers, host)
+        ip_code = await asyncio.to_thread(lookup_country_by_ip, ip)
+        if ip_code and ip_code in COUNTRIES:
+            return region_info(ip_code, "ip")
+        if ip_code:
+            return region_info("IL", "ip_unsupported")
+    return region_info(code, source)
+
+
+def resolve_country(country: str = "", region_param: str = "") -> str | None:
+    """מדינה מהפרמטר אם תקינה ונתמכת, אחרת None (שגיאת קלט)."""
+    raw = country or region_param
+    if not raw:
+        return "IL"
+    code = valid_country_code(raw)
+    return code if code in COUNTRIES else None
+
+
+def enrich(product: dict, code: str) -> dict:
+    zone = COUNTRIES[code]
+    item = dict(product)
+    item["price"] = convert(product["price_ils"], code)
+    item["old_price"] = convert(product["old_price_ils"], code)
+    item["currency"] = zone["currency"]
+    item["currency_symbol"] = zone["symbol"]
+    item["country"] = code
+    item["delivery_text"] = f"{zone['delivery']} ימי עסקים ל{zone['name_he']}"
+    item["free_shipping"] = product["price_ils"] >= zone["free_from_ils"]
+    item["shipping"] = {
+        "cost_ils": zone["shipping_ils"],
+        "cost": convert(zone["shipping_ils"], code),
+        "free_from_ils": zone["free_from_ils"],
+        "free_from": convert(zone["free_from_ils"], code),
+        "delivery_days": zone["delivery"],
+        "delivery_text": item["delivery_text"],
+    }
+    return item
+
+
 @app.get("/products")
 async def list_products(category: str = "", supplier: str = "",
-                        search: str = "") -> dict:
+                        search: str = "", country: str = "",
+                        region: str = ""):
     items = PRODUCTS
     if category:
         items = [p for p in items if p["category"] == category]
@@ -97,9 +162,14 @@ async def list_products(category: str = "", supplier: str = "",
                  if needle in p["name"].lower()
                  or needle in p["search_term"].lower()
                  or needle in p["category_name"].lower()]
+    code = resolve_country(country, region)
+    if code is None:
+        return error(400, "invalid_country",
+                     "מדינת היעד אינה באזורי השילוח של NEY")
     return {
         "count": len(items),
-        "products": items,
+        "region": region_info(code),
+        "products": [enrich(p, code) for p in items],
         "categories": CATEGORIES,
         "suppliers": list(SUPPLIERS.values()),
         "note": "מחירי דוגמה עד חיבור חי לספקים (Amazon/AliExpress/Temu).",
@@ -107,11 +177,15 @@ async def list_products(category: str = "", supplier: str = "",
 
 
 @app.get("/products/{product_id}")
-async def get_product(product_id: int):
+async def get_product(product_id: int, country: str = "", region: str = ""):
     product = PRODUCT_BY_ID.get(product_id)
     if product is None:
         return error(404, "product_not_found", "המוצר לא נמצא")
-    return product
+    code = resolve_country(country, region)
+    if code is None:
+        return error(400, "invalid_country",
+                     "מדינת היעד אינה באזורי השילוח של NEY")
+    return enrich(product, code)
 
 
 class OrderItem(BaseModel):
@@ -126,11 +200,17 @@ class OrderIn(BaseModel):
     city: str = Field(min_length=2, max_length=80)
     address: str = Field(min_length=4, max_length=200)
     notes: str = ""
+    country: str = "IL"
     items: list[OrderItem] = Field(min_length=1)
 
 
 @app.post("/orders", status_code=201)
 async def create_order(order: OrderIn):
+    code = resolve_country(order.country)
+    if code is None:
+        return error(400, "invalid_country",
+                     "מדינת היעד אינה באזורי השילוח של NEY")
+    zone = COUNTRIES[code]
     lines = []
     subtotal = 0
     for item in order.items:
@@ -148,7 +228,7 @@ async def create_order(order: OrderIn):
             "quantity": item.quantity,
             "line_total_ils": line_total,
         })
-    shipping = 0 if subtotal >= FREE_SHIPPING_FROM else SHIPPING_COST
+    shipping = shipping_for(code, subtotal)
     total = subtotal + shipping
     order_id = "NEY-" + secrets.token_hex(3).upper()
     created_at = datetime.now(timezone.utc).isoformat()
@@ -157,11 +237,13 @@ async def create_order(order: OrderIn):
         conn.execute(
             "INSERT INTO orders (id, created_at, customer_name, phone, email,"
             " city, address, notes, items_json, subtotal_ils, shipping_ils,"
-            " total_ils, status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?, 'new')",
+            " total_ils, status, country, currency)"
+            " VALUES (?,?,?,?,?,?,?,?,?,?,?,?, 'new', ?, ?)",
             (order_id, created_at, order.customer_name.strip(),
              order.phone.strip(), order.email.strip(), order.city.strip(),
              order.address.strip(), order.notes.strip(),
-             json.dumps(lines, ensure_ascii=False), subtotal, shipping, total),
+             json.dumps(lines, ensure_ascii=False), subtotal, shipping, total,
+             code, zone["currency"]),
         )
         conn.commit()
     finally:
@@ -173,6 +255,13 @@ async def create_order(order: OrderIn):
         "subtotal_ils": subtotal,
         "shipping_ils": shipping,
         "total_ils": total,
+        "country": code,
+        "country_name_he": zone["name_he"],
+        "currency": zone["currency"],
+        "currency_symbol": zone["symbol"],
+        "subtotal": convert(subtotal, code),
+        "shipping": convert(shipping, code),
+        "total": convert(total, code),
         "message": "ההזמנה התקבלה. ניצור קשר לאישור ותשלום לפני ההזמנה מהספק.",
     }
 

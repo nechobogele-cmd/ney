@@ -1,9 +1,14 @@
 # NEY — חנות יוקרה דיגיטלית ✦
 
-חנות דיגיטלית למוצרי יוקרה ללקוחות בישראל, עם ספקים מכל אזור בעולם
-ששולחים לישראל: **Amazon, AliExpress, Temu** וספקי בוטיק (Global Luxury).
-האתר בעברית RTL, עיצוב **יוקרה ביתית** — שנהב/קרם, שיש, עץ כהה וזהב,
-טיפוגרפיית serif וסלון יוקרתי בגרפיקת SVG — מותאם טלפון.
+חנות דיגיטלית למוצרי יוקרה ללקוחות בישראל ובמדינות אפריקה, עם ספקים מכל אזור בעולם
+ששולחים לישראל ולאפריקה: **Amazon, AliExpress, Temu** וספקי בוטיק (Global Luxury).
+האתר בעברית RTL, במבנה **חנות אונליין גדולה בסגנון Amazon** (המותג נשאר NEY,
+בלי לוגו/סימני מסחר של Amazon): סרגל עליון כהה עם "משלוח ל: מדינה", חיפוש גדול
+עם בחירת קטגוריה, חשבון/מועדפים/עגלה עם מונה; סרגל קטגוריות; באנר מבצע עם
+כרטיסי "קנו לפי קטגוריה / מבצעי היום / מוצרים מובילים"; גריד מוצרים צפוף עם
+כוכבים, מחיר והנחה, תג משלוח חינם, "הוסף לעגלה" צהוב ו"קנה עכשיו" כתום;
+סינון צד (קטגוריה/ספק/דירוג/מחיר/מבצעים); דף מוצר עם תיבת קנייה צדדית וכמות;
+עגלה עם סיכום הזמנה בצד; פוטר רב־עמודות כהה. מותאם טלפון כמו אפליקציית קניות.
 
 > **חשוב:** המחירים והמלאי בקטלוג הם **לדוגמה** עד לחיבור חי לספקים.
 > חיבור חי (מחירים/מלאי/הזמנה אוטומטית) דורש חשבונות שותפים/API:
@@ -105,3 +110,34 @@ python -m pytest -q
    וקישור למוצר אצל הספק — מוכנה להעברה ישירה לספק. הזמנת עגלה
    בוואטסאפ מקובצת לפי ספק, עם קישור לכל מוצר וסה״כ.)
 4. דומיין משלכם (למשל ney.co.il) וחיבור ל-Render.
+
+## שילוח, אזור ומטבע (2026-12-28)
+
+- **אזורי שילוח:** ישראל + אתיופיה, קניה, ניגריה, גאנה, דרום אפריקה, מצרים, מרוקו, טנזניה, אוגנדה, רואנדה. לכל מדינה עלות משלוח, סף משלוח חינם וזמן משוער (`app/regions.py`).
+- **מטבע מקומי:** ILS, ETB, KES, NGN, GHS, ZAR, EGP, MAD, TZS, UGX, RWF בשערים קבועים מתועדים כהערכה בלבד; המחיר הסופי מאושר לפני חיוב.
+- **`GET /region`** מזהה מדינה: כותרות CDN (`CF-IPCountry`, `X-Vercel-IP-Country`) קודם; אם אין — lookup חיצוני לפי IP שמחזיר מדינה בלבד (timeout 2 שניות); אחרת `Accept-Language`; אחרת ישראל.
+- **פרטיות IP:** ה-IP נקרא רק כדי לגזור מדינה. הוא **לא נשמר** ב-DB, **לא נרשם בלוגים** ולא מוחזר בתשובת ה-API. אפשר לכבות lookup עם `NEY_IP_LOOKUP=off` או להחליף שירות עם `NEY_IP_LOOKUP_URL` (חייב HTTPS עם `{ip}`).
+- **`GET /products?country=ET`** (או `region=`) מחזיר מחיר מומר, משלוח וזמן למדינה. **`POST /orders`** מקבל `country` מהרשימה בלבד, אחרת שגיאת `invalid_country`.
+- **אבטחה:** אימות קוד מדינה (2 אותיות) נגד הזרקת כותרות, כותרות `X-Content-Type-Options`/`X-Frame-Options`/`Referrer-Policy`, בלי סודות בקוד.
+- **תמונות מוצרים:** תמונות אמיתיות מקומיות ב-`app/static/images/product-{id}.jpg` (JPEG, עד 800px), עם fallback לגרדיאנט+אימוג'י אם תמונה נכשלת.
+
+### מקורות תמונות המוצרים
+
+- מוצר 1 (שעון זהב קלאסי): https://www.etsy.com/ie/listing/4456466853/luxury-gold-skeleton-automatic-watch-for?utm_source=OpenGraph&utm_medium=PageTools&utm_campaign=Share
+- מוצר 2 (שעון כרונוגרף שחור־זהב): https://watchuz.com/
+- מוצר 3 (תיק עור איטלקי): https://www.italyleatherit.it/products/italian-handmade-leather-bags-for-woman-l-14767
+- מוצר 4 (תיק גב פרימיום): https://filebroker-cdn.lazada.com.ph/kf/S12f6f9e260094bcdbb0aa5036bb1654aL.jpg
+- מוצר 5 (משקפי טייסים זהב): https://acdn-us.mitiendanube.com/stores/001/081/093/products/gemini_generated_image_r5bsybr5bsybr5bs-2c2667d7e6c0fe292317745288978961-640-0.webp
+- מוצר 6 (משקפי אוברסייז): https://www.mac-alum.com/?m=670463316
+- מוצר 7 (שרשרת יהלום): https://www.alo.sk/media/product_image/alo-19-216-158636-115830-244800349z.l30.a.m-n.png
+- מוצר 8 (צמיד זהב): https://images.rappi.pe/products/1725858628038_1725858561123_1725858560820.jpg
+- מוצר 9 (אוזניות פרימיום): https://shopwell.ai/gift-ideas-ratings/teens-thank-you-gifts-teens-will-actually-use-this-school-year
+- מוצר 10 (אוזניות זהב־לבן): https://filebroker-cdn.lazada.com.ph/kf/S910b1edebaec4c079a4f821aed824ebbU.jpg
+- מוצר 11 (בושם צרפתי): https://bonheurdecoeur.ro/ce-cadouri-frantuzesti-elegante-sa-alegi-pentru-craciun/
+- מוצר 12 (בושם גברי): https://www.xuelei.com/en/article/53
+- מוצר 13 (סניקרס עור): https://i.pinimg.com/originals/f8/d7/fe/f8d7fee694d8fb9f905487dfd0c49a7b.jpg
+- מוצר 14 (נעלי עקב זהב): https://httpsmonrofashioncom.webzum.com/products.html
+- מוצר 15 (מנורת קריסטל): https://www.inspiredbylighting.com/product/4LT111C
+- מוצר 16 (כוסות ויסקי): https://shopini.com/global/products/qVJM2ysew71rJ41v
+- מוצר 17 (שעון חכם טיטניום): https://consumer.huawei.com/pt/wearables/band7/specs/
+- מוצר 18 (קלאץ׳ ערב): https://mediahub.prettylittlething.com/m5055664882887_metallic%20gold_xl.jpeg

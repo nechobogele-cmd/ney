@@ -5,339 +5,348 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEY — חנות יוקרה דיגיטלית | מוצרי יוקרה עד הבית בישראל</title>
 <meta name="description" content="NEY — חנות דיגיטלית למוצרי יוקרה: שעונים, תיקים, תכשיטים, בשמים ועוד, מספקים מובילים בעולם עם משלוח לישראל.">
-<meta name="theme-color" content="#faf5ea">
+<meta name="theme-color" content="#131921">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%233b2a1e' stroke='%23c9a227' stroke-width='5'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23e8d5a3' font-family='serif' font-weight='bold'%3EN%3C/text%3E%3C/svg%3E">
 <style>
-:root{
-  --ivory:#faf5ea; --cream:#fffdf7; --cream2:#f4ecdb; --marble:#f7f1e3;
-  --walnut:#3b2a1e; --walnut2:#5a4230; --ink:#2e2118;
-  --gold:#b8860b; --gold2:#c9a227; --gold-soft:#e8d5a3; --gold-dim:#8a6d1f;
-  --text:#2e2118; --muted:#7a6a58; --line:rgba(184,134,11,.30);
-  --green:#1e9e52; --red:#c0392b; --radius:20px;
-  --shadow:0 10px 34px rgba(59,42,30,.13);
-  --shadow-lg:0 22px 55px rgba(59,42,30,.20);
-}
+:root{--navy:#131921;--navy2:#232f3e;--navy3:#37475a;--gold:#febd69;--gold2:#f3a847;
+--yellow:#ffd814;--orange:#ffa41c;--link:#007185;--link2:#c7511f;--ink:#0f1111;--muted:#565959;
+--line:#d5d9d9;--bg:#eaeded;--card:#fff;--green:#067d62;--red:#cc0c39;--price:#0f1111;
+--shadow:0 1px 3px rgba(15,17,17,.14);--radius:8px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--ivory);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;isolation:isolate}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:
-  radial-gradient(820px 460px at 88% -6%,rgba(232,213,163,.65),transparent 62%),
-  radial-gradient(700px 460px at 4% 26%,rgba(201,162,39,.16),transparent 60%),
-  radial-gradient(900px 600px at 50% 108%,rgba(90,66,48,.14),transparent 62%),
-  repeating-linear-gradient(115deg,transparent 0 140px,rgba(184,134,11,.045) 140px 141px,transparent 141px 300px),
-  linear-gradient(180deg,#fbf7ee,#faf5ea 42%,#f3ead8)}
-.sparkles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.sparkles i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--gold2);opacity:.4;animation:rise 11s linear infinite}
-@keyframes rise{from{transform:translateY(105vh)}to{transform:translateY(-5vh)}}
-a{color:var(--gold-dim);text-decoration:none}
+body{background:var(--bg);color:var(--ink);font-family:Arial,"Segoe UI",Tahoma,sans-serif;line-height:1.45;font-size:15px}
+a{color:var(--link);text-decoration:none}
+a:hover{color:var(--link2);text-decoration:underline}
 button{font-family:inherit;cursor:pointer}
-h1,h2,h3,.logo,.section-title,.p-name,.panel h2{font-family:Georgia,"Times New Roman","Segoe UI",serif}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-header{position:sticky;top:0;z-index:50;background:rgba(250,245,234,.90);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 4px 24px rgba(59,42,30,.07)}
-.header-in{display:flex;align-items:center;gap:14px;padding:12px 16px;max-width:1180px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:11px;font-size:1.9rem;font-weight:700;letter-spacing:5px;color:var(--walnut)}
-.logo-badge{width:46px;height:46px;border:2px solid var(--gold2);border-radius:50% 50% 46% 46%;display:grid;place-items:center;font-size:1.4rem;color:#fff;background:linear-gradient(160deg,var(--walnut2),var(--walnut));box-shadow:inset 0 0 0 3px rgba(232,213,163,.55),var(--shadow)}
-nav.main{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
-nav.main a{color:var(--walnut);padding:8px 13px;border-radius:999px;font-weight:600;font-size:.95rem;transition:background .15s,color .15s}
-nav.main a:hover{background:rgba(201,162,39,.16);color:var(--gold-dim)}
-.icon-btn{position:relative;background:var(--cream);border:1px solid var(--line);color:var(--walnut);border-radius:999px;padding:9px 15px;font-weight:700;box-shadow:0 4px 14px rgba(59,42,30,.08)}
-.icon-btn .count{position:absolute;top:-7px;inset-inline-start:-7px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;border-radius:999px;min-width:21px;height:21px;display:grid;place-items:center;font-size:.75rem;font-weight:800;padding:0 5px}
-.hero{text-align:center;padding:52px 16px 36px}
-.hero .crown{font-size:1.7rem;color:var(--gold)}
-.hero h1{font-size:clamp(3rem,10vw,5.4rem);letter-spacing:14px;font-weight:700;color:var(--walnut);line-height:1.05;text-shadow:0 2px 0 rgba(232,213,163,.8)}
-.hero .slogan{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.15rem,3.6vw,1.6rem);color:var(--gold-dim);font-weight:700;margin-top:6px}
-.hero .rule{width:170px;height:2px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--gold2),transparent);position:relative}
-.hero .rule::after{content:"✦";position:absolute;top:-13px;left:50%;transform:translateX(-50%);color:var(--gold);background:transparent;padding:0 8px;font-size:.9rem}
-.hero p{color:var(--muted);max-width:660px;margin:18px auto 0;font-size:1.04rem}
-.salon{max-width:880px;margin:34px auto 6px;border-radius:300px 300px 26px 26px;overflow:hidden;border:3px solid var(--gold-soft);outline:1px solid var(--line);outline-offset:7px;box-shadow:var(--shadow-lg);background:linear-gradient(180deg,#f6ecd7,#efe2c8)}
-.salon svg{display:block;width:100%;height:auto}
-.hero-cta{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
-.btn{background:linear-gradient(135deg,var(--walnut2),var(--walnut));color:#f7ecd2;border:1px solid rgba(232,213,163,.7);border-radius:999px;padding:13px 30px;font-weight:800;font-size:1rem;box-shadow:0 10px 26px rgba(59,42,30,.28);transition:transform .15s,filter .15s;display:inline-block;text-align:center}
-.btn:hover{filter:brightness(1.14);transform:translateY(-1px);color:#fff8e6}
-.btn.ghost{background:rgba(255,253,247,.75);color:var(--walnut);border:1px solid var(--gold2);box-shadow:0 6px 18px rgba(59,42,30,.10)}
-.btn.ghost:hover{color:var(--gold-dim)}
-.btn.small{padding:9px 18px;font-size:.92rem}
-.trust{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.trust span{border:1px solid var(--line);border-radius:999px;padding:7px 17px;color:var(--walnut2);font-size:.9rem;font-weight:600;background:rgba(255,253,247,.82);box-shadow:0 4px 14px rgba(59,42,30,.06)}
-section{padding:48px 0 10px}
-.section-title{text-align:center;font-size:clamp(1.6rem,4.6vw,2.25rem);color:var(--walnut);margin-bottom:6px;font-weight:700}
-.section-title::after{content:"";display:block;width:92px;height:2px;margin:12px auto 0;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
-.section-sub{text-align:center;color:var(--muted);max-width:690px;margin:14px auto 28px}
-.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:15px}
-.cat-card{background:linear-gradient(165deg,var(--cream),var(--cream2));border:1px solid var(--line);border-radius:var(--radius);padding:24px 10px;text-align:center;color:var(--walnut);font-weight:700;font-size:1rem;box-shadow:var(--shadow);transition:transform .18s,border-color .18s,box-shadow .18s}
-.cat-card:hover{transform:translateY(-4px);border-color:var(--gold2);box-shadow:var(--shadow-lg)}
-.cat-card .e{font-size:2.25rem;display:block;margin-bottom:9px;filter:drop-shadow(0 5px 7px rgba(59,42,30,.25))}
-.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:11px;margin-bottom:22px}
-.toolbar input,.toolbar select,.field input,.field textarea,.field select{
-  width:100%;background:var(--cream);border:1px solid var(--line);border-radius:14px;color:var(--text);padding:12px 15px;font-size:1rem;font-family:inherit;box-shadow:0 4px 14px rgba(59,42,30,.05)}
-.toolbar input:focus,.toolbar select:focus,.field input:focus,.field textarea:focus{outline:2px solid var(--gold2);outline-offset:1px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:20px}
-.product{background:linear-gradient(175deg,var(--cream),#fdf8ec);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .18s,border-color .18s,box-shadow .18s}
-.product:hover{transform:translateY(-5px);border-color:var(--gold2);box-shadow:var(--shadow-lg)}
-.p-visual{height:176px;display:grid;place-items:center;font-size:5rem;position:relative}
-.p-visual::after{content:"";position:absolute;inset:auto 0 0 0;height:44%;background:linear-gradient(180deg,transparent,rgba(255,253,247,.55))}
-.p-visual>span{filter:drop-shadow(0 14px 16px rgba(46,33,24,.35));z-index:1}
-.p-badge{position:absolute;top:12px;inset-inline-start:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;font-weight:800;font-size:.78rem;border-radius:999px;padding:4px 13px;z-index:2;box-shadow:0 5px 14px rgba(138,109,31,.4)}
-.p-fav{position:absolute;top:10px;inset-inline-end:10px;background:rgba(255,253,247,.88);border:1px solid var(--line);border-radius:999px;width:39px;height:39px;font-size:1.05rem;color:var(--walnut);z-index:2;box-shadow:0 4px 12px rgba(59,42,30,.15)}
+.wrap{max-width:1500px;margin:0 auto;padding:0 14px}
+/* ===== top bar (Amazon-style) ===== */
+header{position:sticky;top:0;z-index:60;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.topbar{background:var(--navy);color:#fff}
+.topbar-in{display:flex;align-items:center;gap:6px;max-width:1500px;margin:0 auto;padding:7px 12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;font-size:1.65rem;font-weight:800;letter-spacing:2px;padding:6px 8px;border:1px solid transparent;border-radius:3px;white-space:nowrap}
+.logo:hover{border-color:#fff;color:#fff;text-decoration:none}
+.logo .smile{display:block;height:7px;margin-top:-6px;border-bottom:3px solid var(--gold);border-radius:0 0 60% 60%}
+.logo small{font-size:.62rem;font-weight:400;letter-spacing:0;color:#ccc;align-self:flex-start;margin-top:4px}
+.deliver{display:flex;flex-direction:column;color:#fff;padding:5px 8px;border:1px solid transparent;border-radius:3px;background:none;text-align:right;white-space:nowrap}
+.deliver:hover{border-color:#fff}
+.deliver .small{font-size:.72rem;color:#ccc}
+.deliver .big{font-size:.88rem;font-weight:700}
+.searchbar{flex:1 1 420px;display:flex;height:44px;border-radius:6px;overflow:hidden;background:#fff;min-width:240px}
+.searchbar:focus-within{box-shadow:0 0 0 3px var(--gold2)}
+.searchbar select{background:#f3f3f3;border:none;border-inline-end:1px solid var(--line);color:#333;font-size:.8rem;padding:0 6px;max-width:118px;font-family:inherit}
+.searchbar input{flex:1;border:none;padding:0 14px;font-size:1rem;font-family:inherit;min-width:0}
+.searchbar input:focus{outline:none}
+.searchbar button{background:var(--gold);border:none;width:52px;font-size:1.25rem}
+.searchbar button:hover{background:var(--gold2)}
+.top-link{display:flex;flex-direction:column;color:#fff;padding:5px 8px;border:1px solid transparent;border-radius:3px;background:none;text-align:right;white-space:nowrap}
+.top-link:hover{border-color:#fff;color:#fff;text-decoration:none}
+.top-link .small{font-size:.72rem;color:#e7e7e7}
+.top-link .big{font-size:.88rem;font-weight:700}
+.cart-btn{position:relative;display:flex;align-items:flex-end;gap:2px;color:#fff;padding:5px 8px;border:1px solid transparent;border-radius:3px;background:none;font-weight:700}
+.cart-btn:hover{border-color:#fff}
+.cart-btn .ico{font-size:1.9rem;line-height:1}
+.cart-btn .count{position:absolute;top:0;inset-inline-start:22px;color:var(--gold2);font-weight:800;font-size:1.05rem}
+.catbar{background:var(--navy2);color:#fff}
+.catbar-in{display:flex;gap:2px;max-width:1500px;margin:0 auto;padding:2px 12px;overflow-x:auto;scrollbar-width:none}
+.catbar-in::-webkit-scrollbar{display:none}
+.catbar a,.catbar button{color:#fff;font-size:.9rem;padding:7px 10px;border:1px solid transparent;border-radius:3px;background:none;white-space:nowrap;font-weight:600}
+.catbar a:hover,.catbar button:hover{border-color:#fff;color:#fff;text-decoration:none}
+.catbar .deals{color:var(--gold)}
+/* ===== hero + home cards ===== */
+.hero-banner{position:relative;background:linear-gradient(100deg,#131921 0%,#232f3e 45%,#7a4d12 100%);color:#fff;overflow:hidden}
+.hero-banner::after{content:"";position:absolute;inset:auto 0 0 0;height:110px;background:linear-gradient(180deg,transparent,var(--bg))}
+.hero-in{position:relative;z-index:1;max-width:1500px;margin:0 auto;padding:44px 22px 128px}
+.hero-in .kicker{color:var(--gold);font-weight:800;letter-spacing:1px}
+.hero-in h1{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.15;margin:8px 0}
+.hero-in p{color:#e7e7e7;max-width:640px;font-size:1.02rem}
+.hero-cta{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{background:var(--yellow);border:1px solid #fcd200;border-radius:999px;padding:10px 22px;font-weight:600;font-size:.95rem;color:var(--ink);box-shadow:var(--shadow);display:inline-block;text-align:center}
+.btn:hover{background:#f7ca00;color:var(--ink);text-decoration:none}
+.btn.buy{background:var(--orange);border-color:#ff8f00}
+.btn.buy:hover{background:#fa8900}
+.btn.ghost{background:#fff;border-color:var(--line)}
+.btn.ghost:hover{background:#f7fafa}
+.btn.small{padding:7px 16px;font-size:.88rem}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.trust span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 14px;font-size:.85rem}
+.home-cards{position:relative;z-index:2;margin-top:-104px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.home-card{background:var(--card);border-radius:4px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.home-card h3{font-size:1.28rem;line-height:1.25}
+.home-card .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini-cat{background:none;border:none;text-align:right;padding:0}
+.mini-cat img{width:100%;height:96px;object-fit:cover;border-radius:4px;display:block}
+.mini-cat span{font-size:.85rem;color:var(--ink)}
+.mini-cat:hover span{color:var(--link2)}
+.deal-strip{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+.deal-strip img{width:104px;height:104px;object-fit:cover;border-radius:4px;cursor:pointer}
+/* ===== sections ===== */
+main{padding-bottom:26px}
+section{padding:22px 0 4px}
+.panel-sec{background:var(--card);border-radius:4px;box-shadow:var(--shadow);padding:20px;margin-top:18px}
+.section-title{font-size:1.45rem;margin-bottom:4px}
+.section-sub{color:var(--muted);margin-bottom:16px;max-width:820px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.cat-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 10px;text-align:center;font-weight:700;box-shadow:var(--shadow)}
+.cat-card:hover{border-color:var(--gold2)}
+.cat-card .e{font-size:2rem;display:block;margin-bottom:6px}
+/* ===== shop layout + filters ===== */
+.shop-layout{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start}
+.filters{background:#fff;border-radius:4px;box-shadow:var(--shadow);padding:16px;position:sticky;top:118px}
+.filters h4{font-size:.98rem;margin:14px 0 7px}
+.filters h4:first-child{margin-top:0}
+.filters label{display:flex;align-items:center;gap:7px;font-size:.9rem;padding:3px 0;cursor:pointer}
+.filters select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:#f0f2f2;font-family:inherit}
+.results-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-radius:4px;box-shadow:var(--shadow);padding:10px 14px;margin-bottom:14px;flex-wrap:wrap}
+.results-bar select{padding:7px;border:1px solid var(--line);border-radius:8px;background:#f0f2f2;font-family:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:14px}
+.product{background:#fff;border:1px solid #e3e6e6;border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.product:hover{box-shadow:0 4px 14px rgba(15,17,17,.16)}
+.p-visual{height:238px;display:grid;place-items:center;font-size:4.6rem;position:relative;overflow:hidden;background:#fff}
+.p-visual img.p-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.p-badge{position:absolute;top:10px;inset-inline-start:10px;background:var(--red);color:#fff;font-weight:700;font-size:.78rem;border-radius:3px;padding:3px 9px;z-index:2}
+.p-fav{position:absolute;top:8px;inset-inline-end:8px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;width:36px;height:36px;font-size:1rem;z-index:2}
 .p-fav.on{color:#d6335c;border-color:#d6335c}
-.p-body{padding:18px;display:flex;flex-direction:column;gap:7px;flex:1}
-.p-supplier{font-size:.8rem;color:var(--gold-dim);font-weight:800;letter-spacing:.4px}
-.p-name{font-size:1.13rem;font-weight:700;color:var(--walnut)}
-.p-rating{color:var(--gold);font-size:.92rem;font-weight:700}
-.p-rating span{color:var(--muted);font-weight:400}
-.p-delivery{color:var(--muted);font-size:.89rem}
-.p-price{margin-top:auto;display:flex;align-items:baseline;gap:10px}
-.p-price b{font-size:1.5rem;color:var(--walnut);font-family:Georgia,"Times New Roman",serif}
-.p-price s{color:var(--muted)}
-.p-price .off{color:var(--green);font-weight:800;font-size:.88rem}
-.p-actions{display:flex;gap:8px;margin-top:12px}
-.p-actions .btn{flex:1;padding:11px 8px;font-size:.95rem}
-.p-actions .btn.ghost{flex:0 0 auto;padding:11px 15px}
-.empty{text-align:center;color:var(--muted);padding:42px 0;grid-column:1/-1}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:17px}
-.info-card{background:linear-gradient(165deg,var(--cream),var(--marble));border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
-.info-card h3{color:var(--walnut);margin-bottom:9px;font-size:1.18rem}
-.info-card p,.info-card li{color:var(--muted)}
+.p-body{padding:13px 15px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
+.p-supplier{font-size:.8rem;color:var(--muted)}
+.p-name{font-size:1.02rem;font-weight:500;line-height:1.35;cursor:pointer}
+.p-name:hover{color:var(--link2)}
+.stars{color:#f08804;font-size:.95rem;letter-spacing:1px}
+.stars .n{color:var(--link);letter-spacing:0;font-size:.86rem}
+.p-delivery{font-size:.86rem;color:var(--muted)}
+.p-delivery b{color:var(--ink)}
+.prime{color:#00a8e1;font-weight:800;font-style:italic;font-size:.86rem}
+.p-price{display:flex;align-items:baseline;gap:8px;margin-top:4px;flex-wrap:wrap}
+.p-price .off{color:var(--red);font-weight:400;font-size:1.25rem}
+.p-price b{font-size:1.55rem;font-weight:500;color:var(--price)}
+.p-price s{color:var(--muted);font-size:.88rem}
+.p-actions{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:10px}
+.p-actions .btn{width:100%}
+.empty{text-align:center;color:var(--muted);padding:42px 0;grid-column:1/-1;background:#fff;border-radius:4px}
+/* ===== info sections ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.info-card{background:#fff;border:1px solid #e3e6e6;border-radius:4px;padding:20px;box-shadow:var(--shadow)}
+.info-card h3{margin-bottom:8px;font-size:1.1rem}
+.info-card p,.info-card li{color:#333}
 .info-card ul{padding-inline-start:20px}
-.journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px}
-.step{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center;box-shadow:var(--shadow)}
-.step .n{width:42px;height:42px;margin:0 auto 11px;border:2px solid var(--gold2);border-radius:50%;display:grid;place-items:center;color:var(--gold-dim);font-weight:800;background:var(--cream2)}
-.step p{color:var(--muted);font-size:.93rem}
-details{background:var(--cream);border:1px solid var(--line);border-radius:15px;padding:17px 21px;margin-bottom:11px;box-shadow:0 5px 16px rgba(59,42,30,.06)}
-summary{cursor:pointer;font-weight:700;color:var(--walnut)}
-details p{color:var(--muted);margin-top:8px}
-footer{border-top:1px solid var(--line);margin-top:60px;padding:40px 16px 116px;text-align:center;color:var(--muted);background:linear-gradient(180deg,transparent,rgba(244,236,219,.75))}
-footer .logo{justify-content:center;font-size:1.65rem}
-.drawer{position:fixed;inset:0;z-index:80;display:none}
+.journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.step{background:#fff;border:1px solid #e3e6e6;border-radius:4px;padding:18px;text-align:center}
+.step .n{width:38px;height:38px;margin:0 auto 9px;border-radius:50%;background:var(--navy2);color:var(--gold);display:grid;place-items:center;font-weight:800}
+.step p{color:var(--muted);font-size:.9rem}
+details{background:#fff;border:1px solid #e3e6e6;border-radius:4px;padding:15px 18px;margin-bottom:9px}
+summary{cursor:pointer;font-weight:700}
+details p{color:#333;margin-top:7px}
+/* ===== footer ===== */
+.back-top{display:block;width:100%;background:var(--navy3);color:#fff;border:none;padding:15px;font-size:.92rem;margin-top:34px}
+.back-top:hover{background:#485769}
+footer{background:var(--navy2);color:#ddd}
+.footer-cols{max-width:1100px;margin:0 auto;padding:38px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px}
+.footer-cols h4{color:#fff;margin-bottom:11px;font-size:1.02rem}
+.footer-cols a{display:block;color:#ddd;font-size:.9rem;padding:3px 0}
+.footer-cols a:hover{color:#fff}
+.footer-base{background:var(--navy);text-align:center;padding:24px 16px 96px;color:#ccc;font-size:.86rem}
+.footer-base .logo{justify-content:center;font-size:1.4rem}
+/* ===== cart / checkout / product ===== */
+.drawer{position:fixed;inset:0;z-index:90;display:none}
 .drawer.open{display:block}
-.drawer .backdrop{position:absolute;inset:0;background:rgba(46,33,24,.55);backdrop-filter:blur(3px)}
-.drawer .panel{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(430px,94vw);background:linear-gradient(180deg,var(--cream),var(--ivory));border-inline-start:1px solid var(--line);padding:24px;overflow-y:auto;box-shadow:var(--shadow-lg)}
-.panel h2{color:var(--walnut);margin-bottom:17px}
-.close-x{position:absolute;top:14px;inset-inline-end:14px;background:none;border:none;color:var(--muted);font-size:1.5rem;z-index:3}
-.cart-line{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:15px;padding:12px;margin-bottom:11px;background:var(--cream);box-shadow:0 5px 16px rgba(59,42,30,.07)}
-.cart-line .thumb{width:57px;height:57px;border-radius:13px;display:grid;place-items:center;font-size:1.9rem;flex:0 0 auto}
+.drawer .backdrop{position:absolute;inset:0;background:rgba(15,17,17,.55)}
+.drawer .panel{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(760px,97vw);background:var(--bg);padding:18px;overflow-y:auto;box-shadow:-6px 0 24px rgba(0,0,0,.25)}
+.panel h2{font-size:1.5rem;font-weight:500;margin-bottom:14px}
+.close-x{position:absolute;top:12px;inset-inline-end:14px;background:none;border:none;color:var(--muted);font-size:1.45rem;z-index:3}
+.cart-layout{display:grid;grid-template-columns:1fr 250px;gap:16px;align-items:start}
+.cart-main,.order-summary{background:#fff;border-radius:4px;box-shadow:var(--shadow);padding:18px}
+.order-summary{position:sticky;top:0}
+.order-summary h3{font-size:1.12rem;margin-bottom:10px}
+.cart-line{display:flex;gap:14px;border-bottom:1px solid #e3e6e6;padding:15px 0}
+.cart-line:last-child{border-bottom:none}
+.cart-line .thumb{width:118px;height:118px;flex:0 0 auto;display:grid;place-items:center;font-size:2.6rem;overflow:hidden;border-radius:4px}
+.cart-line .thumb img{width:100%;height:100%;object-fit:cover}
 .cart-line .meta{flex:1}
 .cart-line .meta small{color:var(--muted);display:block}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{width:30px;height:30px;border-radius:999px;border:1px solid var(--gold2);background:var(--cream2);color:var(--walnut);font-weight:800}
-.remove{background:none;border:none;color:var(--red);font-size:.85rem}
-.totals{border-top:1px solid var(--line);margin-top:17px;padding-top:15px;display:grid;gap:6px}
-.totals .row{display:flex;justify-content:space-between;color:var(--muted)}
-.totals .row.total{color:var(--walnut);font-weight:800;font-size:1.22rem}
+.cart-line .line-price{font-weight:700;font-size:1.08rem;white-space:nowrap}
+.qty{display:inline-flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#f0f2f2;box-shadow:var(--shadow)}
+.qty button{width:34px;height:32px;border:none;background:none;font-size:1.05rem;font-weight:700}
+.qty b{min-width:26px;text-align:center}
+.remove{background:none;border:none;color:var(--link);font-size:.86rem;padding:0 8px}
+.remove:hover{color:var(--link2);text-decoration:underline}
+.totals{display:grid;gap:7px}
+.totals .row{display:flex;justify-content:space-between;color:#333;font-size:.94rem}
+.totals .row.total{color:var(--red);font-weight:700;font-size:1.16rem;border-top:1px solid #e3e6e6;padding-top:9px}
 .free-ship{color:var(--green);font-weight:700}
-.field{margin-bottom:15px}
-.field label{display:block;margin-bottom:6px;font-weight:700;color:var(--walnut2);font-size:.95rem}
-.modal{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:16px}
+.field{margin-bottom:13px}
+.field label{display:block;margin-bottom:5px;font-weight:700;font-size:.92rem}
+.field input,.field textarea,.field select{width:100%;border:1px solid #888c8c;border-radius:4px;padding:9px 11px;font-size:1rem;font-family:inherit;background:#fff}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:#007185;box-shadow:0 0 0 3px #c8f3fa}
+.modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:14px}
 .modal.open{display:grid}
-.modal .backdrop{position:absolute;inset:0;background:rgba(46,33,24,.58);backdrop-filter:blur(3px)}
-.modal .box{position:relative;background:linear-gradient(180deg,var(--cream),var(--ivory));border:1px solid var(--line);border-radius:24px;max-width:640px;width:100%;max-height:92vh;overflow-y:auto;padding:28px;box-shadow:var(--shadow-lg)}
-.modal .p-visual{border-radius:17px;height:216px;margin-bottom:19px}
-.specs{padding-inline-start:20px;color:var(--muted);margin:11px 0}
-.toast{position:fixed;bottom:94px;left:50%;transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,var(--walnut2),var(--walnut));color:#f7ecd2;font-weight:800;border:1px solid rgba(232,213,163,.7);border-radius:999px;padding:12px 27px;z-index:120;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:var(--shadow-lg)}
+.modal .backdrop{position:absolute;inset:0;background:rgba(15,17,17,.55)}
+.modal .box{position:relative;background:#fff;border-radius:8px;max-width:980px;width:100%;max-height:94vh;overflow-y:auto;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.pd-layout{display:grid;grid-template-columns:1.05fr 1.25fr 250px;gap:24px}
+.pd-visual{position:relative;height:400px;border-radius:4px;overflow:hidden;display:grid;place-items:center;font-size:6rem}
+.pd-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pd-main h2{font-size:1.55rem;font-weight:500;line-height:1.3}
+.pd-buy{border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px;height:fit-content}
+.pd-buy .btn{width:100%}
+.specs{padding-inline-start:20px;color:#333;margin:10px 0}
+.btn.wa{background:#25d366;border-color:#1da851;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.wa:hover{background:#1fb857;color:#fff}
+.wa-float{position:fixed;bottom:22px;left:16px;z-index:80;background:#25d366;color:#fff;font-weight:700;border-radius:999px;padding:13px 21px;box-shadow:0 8px 24px rgba(37,211,102,.45);display:flex;align-items:center;gap:8px}
+.wa-float:hover{color:#fff;text-decoration:none}
+.wa-num{font-weight:700;direction:ltr;unicode-bidi:embed}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%) translateY(16px);background:#067d62;color:#fff;font-weight:700;border-radius:8px;padding:12px 24px;z-index:130;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .toast.show{opacity:1;transform:translateX(-50%)}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(250,245,234,.95);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:none;box-shadow:0 -6px 24px rgba(59,42,30,.09)}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:70;background:#fff;border-top:1px solid var(--line);display:none;box-shadow:0 -2px 10px rgba(0,0,0,.12)}
 .bottom-nav-in{display:grid;grid-template-columns:repeat(5,1fr)}
-.bottom-nav a,.bottom-nav button{color:var(--muted);text-align:center;padding:10px 2px 12px;font-size:.78rem;font-weight:700;background:none;border:none}
+.bottom-nav a,.bottom-nav button{color:#333;text-align:center;padding:8px 2px 10px;font-size:.74rem;font-weight:600;background:none;border:none}
 .bottom-nav .e{display:block;font-size:1.3rem}
-.btn.wa{background:linear-gradient(135deg,#17a74b,#25d366);color:#fff;border-color:rgba(255,255,255,.55);box-shadow:0 10px 26px rgba(37,211,102,.38);display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn.wa:hover{color:#fff}
-.wa-float{position:fixed;bottom:24px;left:18px;z-index:70;background:linear-gradient(135deg,#17a74b,#25d366);color:#fff;font-weight:800;font-size:1rem;border-radius:999px;padding:14px 23px;box-shadow:0 10px 30px rgba(37,211,102,.45);display:flex;align-items:center;gap:8px;transition:transform .15s}
-.wa-float:hover{transform:translateY(-2px);color:#fff}
-.wa-float .wa-ico{font-size:1.35rem;line-height:1}
-.wa-num{font-weight:800;direction:ltr;unicode-bidi:embed}
+@media(max-width:900px){
+  .shop-layout{grid-template-columns:1fr}
+  .filters{position:static}
+  .pd-layout{grid-template-columns:1fr}
+  .pd-visual{height:300px}
+  .cart-layout{grid-template-columns:1fr}
+  .order-summary{position:static;order:-1}
+}
 @media(max-width:820px){
-  .wa-float{bottom:88px;left:14px;padding:12px 19px}
-  nav.main{display:none}
-  .toolbar{grid-template-columns:1fr 1fr}
   .bottom-nav{display:block}
-  .hero{padding-top:40px}
-  .salon{border-radius:190px 190px 22px 22px}
+  .wa-float{bottom:84px;left:12px;padding:11px 17px}
+  .deliver,.top-link.account{display:none}
+  .searchbar{order:5;flex-basis:100%}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+  .p-visual{height:178px}
+  .hero-in{padding:32px 18px 118px}
+  .cart-line .thumb{width:88px;height:88px}
 }
 </style>
 </head>
 <body>
-<div class="sparkles" id="sparkles"></div>
 <header>
-  <div class="header-in">
-    <a class="logo" href="#home"><span class="logo-badge">N</span>NEY</a>
-    <nav class="main">
-      <a href="#home">בית</a><a href="#shop">חנות</a><a href="#suppliers">ספקים</a>
-      <a href="#about">אודות</a><a href="#strategy">אסטרטגיה</a><a href="#faq">שאלות נפוצות</a><a href="#contact">צור קשר</a>
-    </nav>
-    <button class="icon-btn" onclick="showFavorites()" aria-label="מועדפים">♡<span class="count" id="favCount">0</span></button>
-    <button class="icon-btn" onclick="openCart()" aria-label="עגלת קניות">🛒<span class="count" id="cartCount">0</span></button>
-  </div>
+  <div class="topbar"><div class="topbar-in">
+    <a class="logo" href="#home"><span>NEY<span class="smile"></span></span><small>.store</small></a>
+    <button class="deliver" onclick="document.getElementById('countrySelect').focus()" title="בחירת מדינת משלוח">
+      <span class="small">📍 משלוח ל:</span><span class="big" id="deliverTo">ישראל</span>
+    </button>
+    <form class="searchbar" onsubmit="event.preventDefault();renderShop();document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+      <select id="searchCategory" aria-label="קטגוריית חיפוש" onchange="syncSearchCategory(this.value)"><option value="">הכל</option></select>
+      <input id="searchInput" type="search" placeholder="חיפוש ב-NEY" oninput="renderShop()" aria-label="חיפוש מוצרים">
+      <button type="submit" aria-label="חיפוש">🔍</button>
+    </form>
+    <select class="country-select" id="countrySelect" onchange="changeCountry(this.value)" aria-label="מדינת משלוח" style="background:#232f3e;color:#fff;border:1px solid #555;border-radius:4px;padding:9px 6px;font-family:inherit;max-width:138px"></select>
+    <a class="top-link account" href="#contact"><span class="small">שלום, התחברו</span><span class="big">חשבון ורשימות ▾</span></a>
+    <button class="top-link" onclick="showFavorites()"><span class="small">המועדפים שלי</span><span class="big">♡ <span id="favCount">0</span></span></button>
+    <button class="cart-btn" onclick="openCart()" aria-label="עגלת קניות"><span class="ico">🛒</span><span class="count" id="cartCount">0</span><span>עגלה</span></button>
+  </div></div>
+  <nav class="catbar"><div class="catbar-in">
+    <button onclick="filterCategory('')">☰ הכל</button>
+    <button class="deals" onclick="showDeals()">מבצעי היום</button>
+    <span id="catBarLinks" style="display:contents"></span>
+    <a href="#suppliers">ספקים</a><a href="#shipping">משלוחים והחזרות</a>
+    <a href="#faq">שירות לקוחות</a><a href="#about">אודות NEY</a><a href="#contact">צור קשר</a>
+  </div></nav>
 </header>
-<main class="wrap">
-  <div class="hero" id="home">
-    <div class="crown">♛</div>
-    <h1>NEY</h1>
-    <div class="slogan">בית יוקרה — מהעולם, עד הבית בישראל</div>
-    <div class="rule"></div>
-    <p>שעונים, תיקים, תכשיטים, בשמים ומוצרי פרימיום מספקים מובילים בכל העולם — Amazon, AliExpress, Temu וספקי בוטיק — עם משלוח לישראל, מחירים בשקלים ושירות בעברית.</p>
-    <div class="salon" aria-hidden="true">
-      <svg viewBox="0 0 880 430" role="img" aria-label="סלון יוקרתי">
-        <defs>
-          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#f8efdb"/><stop offset=".62" stop-color="#f0e2c6"/><stop offset="1" stop-color="#e4d2ae"/>
-          </linearGradient>
-          <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#8a6544"/><stop offset="1" stop-color="#54381f"/>
-          </linearGradient>
-          <linearGradient id="sofa" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#7d5a3c"/><stop offset="1" stop-color="#4c331d"/>
-          </linearGradient>
-          <linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#e8d5a3"/><stop offset=".5" stop-color="#c9a227"/><stop offset="1" stop-color="#8a6d1f"/>
-          </linearGradient>
-          <radialGradient id="glow" cx=".5" cy=".5" r=".5">
-            <stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <rect width="880" height="430" fill="url(#wall)"/>
-        <g stroke="#d9c491" stroke-width="2" fill="none" opacity=".8">
-          <rect x="52" y="58" width="150" height="238" rx="75"/>
-          <rect x="678" y="58" width="150" height="238" rx="75"/>
-          <rect x="238" y="42" width="404" height="258" rx="16"/>
-        </g>
-        <g fill="#fdf8ec" stroke="#c9a227" stroke-width="2">
-          <rect x="76" y="86" width="102" height="182" rx="51"/>
-          <rect x="702" y="86" width="102" height="182" rx="51"/>
-        </g>
-        <g stroke="#e3cf9f" stroke-width="3">
-          <line x1="127" y1="86" x2="127" y2="268"/><line x1="76" y1="177" x2="178" y2="177"/>
-          <line x1="753" y1="86" x2="753" y2="268"/><line x1="702" y1="177" x2="804" y2="177"/>
-        </g>
-        <circle cx="440" cy="96" r="86" fill="url(#glow)"/>
-        <g stroke="url(#goldg)" stroke-width="4" fill="none" stroke-linecap="round">
-          <line x1="440" y1="0" x2="440" y2="52"/>
-          <path d="M368 96 Q440 140 512 96"/>
-          <path d="M392 78 Q440 112 488 78"/>
-        </g>
-        <g fill="#ffe9a8">
-          <circle cx="368" cy="92" r="8"/><circle cx="404" cy="106" r="8"/><circle cx="440" cy="112" r="9"/>
-          <circle cx="476" cy="106" r="8"/><circle cx="512" cy="92" r="8"/>
-          <circle cx="392" cy="74" r="6"/><circle cx="440" cy="84" r="7"/><circle cx="488" cy="74" r="6"/>
-        </g>
-        <g>
-          <rect x="356" y="138" width="168" height="118" rx="10" fill="#fffdf7" stroke="url(#goldg)" stroke-width="7"/>
-          <path d="M372 232 Q416 168 452 204 T508 176 L508 240 L372 240 Z" fill="#e8d5a3"/>
-          <circle cx="478" cy="168" r="17" fill="url(#goldg)"/>
-          <text x="440" y="224" text-anchor="middle" font-family="Georgia,serif" font-size="44" letter-spacing="8" fill="#3b2a1e">NEY</text>
-        </g>
-        <rect y="318" width="880" height="112" fill="url(#floor)"/>
-        <g stroke="#6e4c2c" stroke-width="3" opacity=".75">
-          <line x1="0" y1="348" x2="880" y2="348"/><line x1="0" y1="382" x2="880" y2="382"/>
-          <line x1="150" y1="318" x2="90" y2="430"/><line x1="330" y1="318" x2="310" y2="430"/>
-          <line x1="550" y1="318" x2="570" y2="430"/><line x1="730" y1="318" x2="790" y2="430"/>
-        </g>
-        <ellipse cx="440" cy="392" rx="300" ry="34" fill="#a33f2e" opacity=".88"/>
-        <ellipse cx="440" cy="392" rx="262" ry="26" fill="none" stroke="#e8d5a3" stroke-width="3"/>
-        <ellipse cx="440" cy="392" rx="196" ry="17" fill="none" stroke="#e8d5a3" stroke-width="2" opacity=".8"/>
-        <g>
-          <rect x="252" y="252" width="376" height="92" rx="30" fill="url(#sofa)"/>
-          <rect x="232" y="282" width="62" height="82" rx="26" fill="#5d4026"/>
-          <rect x="586" y="282" width="62" height="82" rx="26" fill="#5d4026"/>
-          <rect x="300" y="268" width="128" height="62" rx="18" fill="#8a6544"/>
-          <rect x="452" y="268" width="128" height="62" rx="18" fill="#8a6544"/>
-          <rect x="330" y="278" width="54" height="54" rx="12" fill="#c9a227" transform="rotate(-7 357 305)"/>
-          <rect x="496" y="278" width="54" height="54" rx="12" fill="#f4ecdb" transform="rotate(7 523 305)"/>
-          <rect x="282" y="358" width="14" height="26" fill="#3b2a1e"/><rect x="584" y="358" width="14" height="26" fill="#3b2a1e"/>
-        </g>
-        <g>
-          <rect x="368" y="350" width="144" height="12" rx="6" fill="#3b2a1e"/>
-          <rect x="386" y="362" width="10" height="30" fill="#3b2a1e"/><rect x="484" y="362" width="10" height="30" fill="#3b2a1e"/>
-          <path d="M428 350 v-26 h24 v26 z" fill="url(#goldg)"/>
-          <circle cx="440" cy="314" r="11" fill="#b3543f"/><circle cx="424" cy="322" r="8" fill="#d98a6a"/><circle cx="456" cy="322" r="8" fill="#d98a6a"/>
-        </g>
-        <g stroke="#4f6b3a" stroke-width="6" fill="none" stroke-linecap="round">
-          <path d="M176 344 Q160 286 128 262"/><path d="M182 344 Q186 280 164 244"/>
-          <path d="M188 344 Q214 292 244 274"/>
-          <path d="M704 344 Q720 286 752 262"/><path d="M698 344 Q694 280 716 244"/>
-          <path d="M692 344 Q666 292 636 274"/>
-        </g>
-        <path d="M148 344 h76 l-10 52 h-56 z" fill="#8a5a2b"/>
-        <path d="M656 344 h76 l-10 52 h-56 z" fill="#8a5a2b"/>
-        <g>
-          <line x1="96" y1="396" x2="96" y2="300" stroke="#3b2a1e" stroke-width="6"/>
-          <path d="M66 300 h60 l-12 -52 h-36 z" fill="#f7ecd2" stroke="#c9a227" stroke-width="3"/>
-          <line x1="784" y1="396" x2="784" y2="300" stroke="#3b2a1e" stroke-width="6"/>
-          <path d="M754 300 h60 l-12 -52 h-36 z" fill="#f7ecd2" stroke="#c9a227" stroke-width="3"/>
-        </g>
-      </svg>
-    </div>
+<div class="hero-banner" id="home"><div class="hero-in">
+    <div class="kicker">NEY ✦ חנות היוקרה של ישראל ואפריקה</div>
+    <h1>מוצרי יוקרה מהעולם,<br>עד הבית שלכם</h1>
+    <p>שעונים, תיקים, תכשיטים, בשמים ומוצרי פרימיום מספקים מובילים — Amazon, AliExpress, Temu וספקי בוטיק — עם משלוח לישראל ולמדינות אפריקה, מחירים במטבע המקומי ושירות בעברית.</p>
     <div class="hero-cta">
-      <a class="btn" href="#shop">לקנייה בחנות ✦</a>
-      <a class="btn ghost" href="#suppliers">הספקים שלנו</a>
+      <a class="btn buy" href="#shop">קנו עכשיו</a>
+      <button class="btn ghost" onclick="showDeals()">מבצעי היום 🔥</button>
     </div>
     <div class="trust">
-      <span>🚚 משלוח חינם מעל ₪500</span><span>↩️ החזרות עד 30 יום</span>
+      <span id="trustShipping">🚚 משלוח חינם מעל ₪500</span><span>↩️ החזרות עד 30 יום</span>
       <span>🔒 קנייה מאובטחת</span><span>💬 שירות בעברית</span>
     </div>
-  </div>
-
-  <section id="categories">
-    <h2 class="section-title">קטגוריות</h2>
+  </div></div>
+<main class="wrap">
+  <div class="home-cards" id="homeCards"></div>
+<section id="categories" class="panel-sec">
+    <h2 class="section-title">קנו לפי קטגוריה</h2>
     <p class="section-sub">בחרו קטגוריה וקפצו ישר למוצרים המתאימים.</p>
     <div class="cat-grid" id="catGrid"></div>
   </section>
 
-  <section id="featured">
+  <section id="featured" class="panel-sec">
     <h2 class="section-title">מוצרים מובילים</h2>
-    <p class="section-sub">הנבחרים של הלקוחות שלנו — דירוג גבוה, מחיר מיוחד ומשלוח לישראל.</p>
+    <p class="section-sub">הנבחרים של הלקוחות שלנו — דירוג גבוה, מחיר מיוחד ומשלוח לישראל ולאפריקה.</p>
     <div class="grid" id="featuredGrid"></div>
   </section>
 
   <section id="shop">
-    <h2 class="section-title">החנות</h2>
-    <p class="section-sub">חפשו, סננו לפי קטגוריה וספק, ומיינו לפי מחיר. המחירים בשקלים וכוללים מע״מ; זמן המשלוח משוער לישראל.</p>
-    <div class="toolbar">
-      <input id="searchInput" type="search" placeholder="🔍 חיפוש מוצר…" oninput="renderShop()">
-      <select id="categorySelect" onchange="renderShop()"><option value="">כל הקטגוריות</option></select>
-      <select id="supplierSelect" onchange="renderShop()">
-        <option value="">כל הספקים</option><option>Amazon</option><option>AliExpress</option>
-        <option>Temu</option><option>Global Luxury</option>
-      </select>
-      <select id="sortSelect" onchange="renderShop()">
-        <option value="featured">מיון: מומלצים</option>
-        <option value="price-asc">מחיר: מהנמוך לגבוה</option>
-        <option value="price-desc">מחיר: מהגבוה לנמוך</option>
-        <option value="rating">דירוג גבוה</option>
-        <option value="discount">הנחה גדולה</option>
-      </select>
+    <div class="shop-layout">
+      <aside class="filters" aria-label="סינון מוצרים">
+        <h4>קטגוריה</h4>
+        <div id="filterCategories"></div>
+        <h4>ספק</h4>
+        <div id="filterSuppliers"></div>
+        <h4>דירוג לקוחות</h4>
+        <label><input type="radio" name="ratingFilter" value="0" checked onchange="renderShop()"> כל הדירוגים</label>
+        <label><input type="radio" name="ratingFilter" value="4.7" onchange="renderShop()"> <span class="stars">★★★★★</span> 4.7 ומעלה</label>
+        <label><input type="radio" name="ratingFilter" value="4.8" onchange="renderShop()"> <span class="stars">★★★★★</span> 4.8 ומעלה</label>
+        <label><input type="radio" name="ratingFilter" value="4.9" onchange="renderShop()"> <span class="stars">★★★★★</span> 4.9 ומעלה</label>
+        <h4>טווח מחיר</h4>
+        <select id="priceFilter" onchange="renderShop()">
+          <option value="">כל המחירים</option>
+          <option value="0-300">עד ₪300</option>
+          <option value="300-700">₪300 – ₪700</option>
+          <option value="700-1500">₪700 – ₪1,500</option>
+          <option value="1500-999999">מעל ₪1,500</option>
+        </select>
+        <h4>מבצעים</h4>
+        <label><input type="checkbox" id="dealsOnly" onchange="renderShop()"> רק מבצעי היום (הנחה 25%+)</label>
+        <label><input type="checkbox" id="freeShipOnly" onchange="renderShop()"> רק משלוח חינם</label>
+        <!-- hidden legacy selects kept in sync for compatibility -->
+        <select id="categorySelect" style="display:none"><option value="">כל הקטגוריות</option></select>
+        <select id="supplierSelect" style="display:none"><option value="">כל הספקים</option></select>
+      </aside>
+      <div>
+        <div class="results-bar">
+          <span id="resultsCount"><b>החנות</b></span>
+          <label>מיון:
+            <select id="sortSelect" onchange="renderShop()">
+              <option value="featured">מומלצים</option>
+              <option value="price-asc">מחיר: מהנמוך לגבוה</option>
+              <option value="price-desc">מחיר: מהגבוה לנמוך</option>
+              <option value="rating">דירוג גבוה</option>
+              <option value="discount">הנחה גדולה</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid" id="shopGrid"></div>
+      </div>
     </div>
-    <div class="grid" id="shopGrid"></div>
   </section>
 
-  <section id="why">
+
+  <section id="why" class="panel-sec">
     <h2 class="section-title">למה NEY?</h2>
     <p class="section-sub">אנחנו בוחרים בשבילכם את המוצרים והספקים, ומלווים את ההזמנה עד הדלת.</p>
     <div class="cards">
-      <div class="info-card"><h3>🌍 ספקים מכל העולם</h3><p>Amazon, AliExpress, Temu וספקי בוטיק מאירופה ומדובאי — כולם שולחים לישראל, ואנחנו בודקים דירוג וזמן משלוח לפני שמציגים מוצר.</p></div>
+      <div class="info-card"><h3>🌍 ספקים מכל העולם</h3><p>Amazon, AliExpress, Temu וספקי בוטיק מאירופה ומדובאי — כולם שולחים לישראל ולאפריקה, ואנחנו בודקים דירוג וזמן משלוח לפני שמציגים מוצר.</p></div>
       <div class="info-card"><h3>💎 בחירת יוקרה</h3><p>רק מוצרי פרימיום עם דירוג לקוחות גבוה, חומרים איכותיים ואריזת מתנה. לא כל מוצר נכנס לקטלוג של NEY.</p></div>
-      <div class="info-card"><h3>🇮🇱 שירות בישראל</h3><p>מחירים בשקלים, שירות בעברית, מעקב אחרי ההזמנה והחזרות פשוטות עד 30 יום.</p></div>
+      <div class="info-card"><h3>🇮🇱🌍 שירות בישראל ובאפריקה</h3><p>מחירים במטבע המקומי, שירות בעברית, מעקב אחרי ההזמנה והחזרות פשוטות עד 30 יום.</p></div>
       <div class="info-card"><h3>🛡️ קנייה בטוחה</h3><p>ההזמנה מאושרת מולכם לפני החיוב, ואנחנו עוקבים אחרי המשלוח עד שהוא מגיע אליכם.</p></div>
     </div>
   </section>
 
-  <section id="suppliers">
-    <h2 class="section-title">ספקים ושילוח לישראל</h2>
-    <p class="section-sub">עובדים בשוטף עם פלטפורמות וספקים מכל אזור בעולם ששולחים לישראל.</p>
+  <section id="suppliers" class="panel-sec">
+    <h2 class="section-title">ספקים ושילוח לישראל ולאפריקה</h2>
+    <p class="section-sub">עובדים בשוטף עם פלטפורמות וספקים מכל אזור בעולם ששולחים לישראל ולמדינות אפריקה.</p>
     <div class="cards" id="supplierCards"></div>
     <p class="section-sub" style="margin-top:18px">חיבור חי לספקים — מחירים, מלאי והזמנה אוטומטית — יופעל עם חשבונות השותפים של Amazon Associates, AliExpress Affiliate ו-Temu. עד אז המחירים בקטלוג הם לדוגמה, וכל מוצר מקושר לחיפוש אצל הספק.</p>
   </section>
 
-  <section id="about">
+  <section id="about" class="panel-sec">
     <h2 class="section-title">אודות NEY</h2>
-    <p class="section-sub">NEY נולדה מרעיון פשוט: ללקוחות בישראל מגיעה גישה למוצרי היוקרה הטובים בעולם, בלי כאב ראש של חיפוש, שפה ומשלוחים. אנחנו אוצרים קטלוג פרימיום, עובדים עם ספקים אמינים מכל העולם, ודואגים שהחוויה תהיה יוקרתית מהקליק הראשון ועד פתיחת הקופסה.</p>
+    <p class="section-sub">NEY נולדה מרעיון פשוט: ללקוחות בישראל ובאפריקה מגיעה גישה למוצרי היוקרה הטובים בעולם, בלי כאב ראש של חיפוש, שפה ומשלוחים. אנחנו אוצרים קטלוג פרימיום, עובדים עם ספקים אמינים מכל העולם, ודואגים שהחוויה תהיה יוקרתית מהקליק הראשון ועד פתיחת הקופסה.</p>
   </section>
 
-  <section id="shipping">
+  <section id="shipping" class="panel-sec">
     <h2 class="section-title">משלוחים והחזרות</h2>
     <div class="cards">
-      <div class="info-card"><h3>🚚 משלוח לישראל</h3><ul>
-        <li>משלוח חינם בהזמנות מעל ₪500, אחרת ₪39.</li>
-        <li>זמן משלוח משוער מופיע בכל מוצר, לפי הספק.</li>
+      <div class="info-card"><h3>🚚 משלוח לישראל ולאפריקה</h3><ul>
+        <li>ישראל: משלוח חינם מעל ₪500, אחרת ₪39.</li>
+        <li>אתיופיה וקניה: חינם מעל ₪1,500, אחרת ₪149. ניגריה ₪179, גאנה/אוגנדה/רואנדה ₪169, דרום אפריקה/טנזניה ₪159, מרוקו ₪129, מצרים ₪99.</li>
+        <li>בחרו מדינה למעלה או בצ׳קאאוט — המחירים, עלות המשלוח והזמן יתעדכנו למדינה שלכם.</li>
+        <li>זמן משלוח משוער מופיע בכל מוצר, לפי מדינת היעד.</li>
         <li>מעקב משלוח נשלח אליכם עם יציאת ההזמנה.</li>
         <li>מיסים ומכס: בחלק מהמוצרים מחושבים מראש; אם יידרש תשלום נוסף נעדכן מראש.</li></ul></div>
       <div class="info-card"><h3>↩️ החזרות</h3><ul>
@@ -348,7 +357,7 @@ footer .logo{justify-content:center;font-size:1.65rem}
     </div>
   </section>
 
-  <section id="strategy">
+  <section id="strategy" class="panel-sec">
     <h2 class="section-title">אסטרטגיית החנות</h2>
     <p class="section-sub">מבנה מתוכנן שממיר מבקרים ללקוחות: כל דף עם מטרה אחת ברורה.</p>
     <div class="cards">
@@ -372,36 +381,44 @@ footer .logo{justify-content:center;font-size:1.65rem}
       <div class="step"><div class="n">2</div><b>גילוי</b><p>קטגוריות ומוצרים מובילים מעוררים רצון.</p></div>
       <div class="step"><div class="n">3</div><b>בחירה</b><p>חיפוש וסינון לפי קטגוריה, ספק ומחיר.</p></div>
       <div class="step"><div class="n">4</div><b>ביטחון</b><p>מפרט, דירוג, משלוח והחזרות בדף המוצר.</p></div>
-      <div class="step"><div class="n">5</div><b>עגלה</b><p>סיכום שקוף ומשלוח חינם מעל ₪500.</p></div>
+      <div class="step"><div class="n">5</div><b>עגלה</b><p>סיכום שקוף במטבע המקומי ומשלוח חינם מעל סף המדינה.</p></div>
       <div class="step"><div class="n">6</div><b>הזמנה</b><p>טופס קצר, מספר הזמנה ואישור אישי.</p></div>
     </div>
   </section>
 
-  <section id="faq">
+  <section id="faq" class="panel-sec">
     <h2 class="section-title">שאלות נפוצות</h2>
     <p class="section-sub">כל מה שצריך לדעת לפני ההזמנה הראשונה.</p>
-    <details><summary>כמה זמן לוקח המשלוח לישראל?</summary><p>תלוי בספק: ספקי בוטיק 5–10 ימי עסקים, Amazon ‏7–14, Temu ‏7–15 ו-AliExpress ‏10–21. הזמן המשוער מופיע בכל מוצר.</p></details>
-    <details><summary>המחירים כוללים מע״מ ומכס?</summary><p>המחירים בשקלים וכוללים מע״מ. בחלק מהמוצרים המכס מחושב מראש; אם צפוי תשלום נוסף, נעדכן אתכם לפני אישור ההזמנה.</p></details>
+    <details><summary>לאילו מדינות אתם שולחים וכמה זמן לוקח?</summary><p>לישראל (5–21 ימי עסקים) ולמדינות אפריקה: אתיופיה, קניה, ניגריה, גאנה, דרום אפריקה, מצרים, מרוקו, טנזניה, אוגנדה ורואנדה (בדרך כלל 8–28 ימי עסקים, לפי המדינה). הזמן המשוער מופיע בכל מוצר לפי מדינת היעד שבחרתם.</p></details>
+    <details><summary>המחירים כוללים מע״מ ומכס?</summary><p>המחירים מוצגים במטבע המדינה שבחרתם בהמרה משוערת וכוללים מע״מ. בחלק מהמוצרים המכס מחושב מראש; אם צפוי תשלום נוסף, נעדכן אתכם לפני אישור ההזמנה.</p></details>
     <details><summary>איך משלמים?</summary><p>אחרי שליחת ההזמנה ניצור קשר לאישור פרטים ותשלום מאובטח, ורק אז ההזמנה יוצאת לספק.</p></details>
     <details><summary>אפשר להחזיר מוצר?</summary><p>כן, עד 30 יום מקבלת המוצר באריזה המקורית. מוצר פגום או שגוי מזכה בהחזר מלא כולל משלוח.</p></details>
     <details><summary>המוצרים מקוריים?</summary><p>אנחנו עובדים עם ספקים מדורגים וספקי בוטיק, ובמוצרי יוקרה נבחרים מצורפת תעודת מקוריות. בכל מוצר יש קישור לצפייה אצל הספק.</p></details>
   </section>
 
-  <section id="contact">
+  <section id="contact" class="panel-sec">
     <h2 class="section-title">צור קשר</h2>
     <p class="section-sub">שאלה על מוצר, הזמנה או שיתוף פעולה עם ספקים? כתבו לנו ונחזור אליכם.</p>
     <div class="cards">
       <div class="info-card"><h3>💬 שירות לקוחות</h3><p>ימים א׳–ה׳, 9:00–18:00<br>דוא״ל: support@ney-store.example<br>וואטסאפ: <a class="wa-num" href="https://wa.me/972559522534?text=%D7%A9%D7%9C%D7%95%D7%9D%20NEY%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%9E%D7%95%D7%A6%D7%A8" target="_blank" rel="noopener">055-952-2534</a></p></div>
-      <div class="info-card"><h3>🤝 ספקים ושותפים</h3><p>ספקים מכל העולם ששולחים לישראל מוזמנים לפנות: suppliers@ney-store.example</p></div>
+      <div class="info-card"><h3>🤝 ספקים ושותפים</h3><p>ספקים מכל העולם ששולחים לישראל ולאפריקה מוזמנים לפנות: suppliers@ney-store.example</p></div>
     </div>
   </section>
 </main>
 
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">חזרה למעלה</button>
 <footer>
-  <div class="logo">NEY</div>
-  <p>יוקרה מהעולם, עד הבית בישראל ✦</p>
-  <p style="margin-top:10px"><a href="#shop">חנות</a> · <a href="#suppliers">ספקים</a> · <a href="#shipping">משלוחים והחזרות</a> · <a href="#faq">שאלות נפוצות</a> · <a href="#contact">צור קשר</a></p>
-  <p style="margin-top:14px;font-size:.85rem">© NEY — כל הזכויות שמורות. המחירים בקטלוג לדוגמה עד חיבור חי לספקים.</p>
+  <div class="footer-cols">
+    <div><h4>הכירו אותנו</h4><a href="#about">אודות NEY</a><a href="#strategy">אסטרטגיית החנות</a><a href="#suppliers">הספקים שלנו</a></div>
+    <div><h4>קנו איתנו</h4><a href="#shop">כל המוצרים</a><a href="#categories">קטגוריות</a><a href="#featured">מוצרים מובילים</a></div>
+    <div><h4>שירות לקוחות</h4><a href="#faq">שאלות נפוצות</a><a href="#shipping">משלוחים והחזרות</a><a href="#contact">צור קשר</a></div>
+    <div><h4>ספקים ושותפים</h4><a href="#suppliers">Amazon · AliExpress · Temu</a><a href="#contact">הצטרפות כספק</a><a href="https://wa.me/972559522534" target="_blank" rel="noopener">וואטסאפ: <span class="wa-num">055-952-2534</span></a></div>
+  </div>
+  <div class="footer-base">
+    <div class="logo"><span>NEY<span class="smile"></span></span></div>
+    <p>יוקרה מהעולם, עד הבית בישראל ובאפריקה ✦</p>
+    <p style="margin-top:8px">© NEY — כל הזכויות שמורות. המחירים בקטלוג לדוגמה עד חיבור חי לספקים.</p>
+  </div>
 </footer>
 
 <nav class="bottom-nav"><div class="bottom-nav-in">
@@ -418,12 +435,18 @@ footer .logo{justify-content:center;font-size:1.65rem}
   <div class="backdrop" onclick="closeCart()"></div>
   <aside class="panel">
     <button class="close-x" onclick="closeCart()">✕</button>
-    <h2>🛒 עגלת הקניות</h2>
-    <div id="cartLines"></div>
-    <div class="totals" id="cartTotals"></div>
-    <button class="btn" style="width:100%;margin-top:18px" onclick="openCheckout()">לצ׳קאאוט ✦</button>
-    <button class="btn wa" style="width:100%;margin-top:10px" onclick="waCartOrder()">💬 הזמנה מהירה בוואטסאפ</button>
-    <button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeCart()">המשך קנייה</button>
+    <h2>עגלת הקניות</h2>
+    <div class="cart-layout">
+      <div class="cart-main"><div id="cartLines"></div></div>
+      <div class="order-summary">
+        <h3>סיכום הזמנה</h3>
+        <div class="totals" id="cartTotals"></div>
+        <button class="btn buy" style="width:100%;margin-top:16px" onclick="openCheckout()">מעבר לצ׳קאאוט</button>
+        <button class="btn wa" style="width:100%;margin-top:10px" onclick="waCartOrder()">💬 הזמנה מהירה בוואטסאפ</button>
+        <button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeCart()">המשך קנייה</button>
+        <p style="color:var(--muted);font-size:.84rem;margin-top:12px">🔒 ההזמנה מאושרת מולכם לפני חיוב, ומועברת לספק הראשי של כל מוצר.</p>
+      </div>
+    </div>
   </aside>
 </div>
 
@@ -436,16 +459,17 @@ footer .logo{justify-content:center;font-size:1.65rem}
   <div class="backdrop" onclick="closeModal('checkoutModal')"></div>
   <div class="box">
     <button class="close-x" onclick="closeModal('checkoutModal')">✕</button>
-    <h2 style="color:var(--gold2);margin-bottom:16px">צ׳קאאוט — פרטי הזמנה</h2>
+    <h2 style="margin-bottom:4px;font-weight:500">צ׳קאאוט</h2><p style="color:var(--muted);margin-bottom:16px">כתובת למשלוח ותשלום — כמו בחנויות הגדולות, בשלושה צעדים.</p>
     <form id="checkoutForm">
       <div class="field"><label>שם מלא *</label><input name="customer_name" required minlength="2" placeholder="ישראל ישראלי"></div>
       <div class="field"><label>טלפון *</label><input name="phone" required minlength="9" inputmode="tel" placeholder="050-1234567"></div>
       <div class="field"><label>דוא״ל</label><input name="email" type="email" placeholder="you@example.com"></div>
+      <div class="field"><label>מדינת משלוח *</label><select name="country" id="checkoutCountry" onchange="changeCountry(this.value)"></select></div>
       <div class="field"><label>עיר *</label><input name="city" required minlength="2" placeholder="תל אביב"></div>
       <div class="field"><label>כתובת מלאה *</label><input name="address" required minlength="4" placeholder="רחוב, מספר בית, דירה"></div>
       <div class="field"><label>הערות</label><textarea name="notes" rows="2" placeholder="הערות למשלוח (אופציונלי)"></textarea></div>
       <div class="totals" id="checkoutTotals"></div>
-      <button class="btn" type="submit" style="width:100%;margin-top:18px" id="submitOrderBtn">שליחת הזמנה ✦</button>
+      <button class="btn" type="submit" style="width:100%;margin-top:18px" id="submitOrderBtn">אישור הזמנה</button>
       <button class="btn wa" type="button" style="width:100%;margin-top:10px" onclick="waCartOrder()">💬 הזמנה מהירה בוואטסאפ</button>
       <p style="color:var(--muted);font-size:.88rem;margin-top:10px;text-align:center">לאחר השליחה ניצור קשר לאישור ותשלום מאובטח לפני ההזמנה מהספק.</p>
     </form>
@@ -459,9 +483,14 @@ let PRODUCTS = [], CATEGORIES = [], SUPPLIERS = [];
 let cart = JSON.parse(localStorage.getItem("ney_cart") || "{}");
 let favorites = JSON.parse(localStorage.getItem("ney_favorites") || "[]");
 let favoritesOnly = false;
-const FREE_SHIPPING_FROM = 500, SHIPPING_COST = 39;
+let pdQty = 1;
+let REGION = {country:"IL", country_name_he:"ישראל", currency:"ILS", currency_symbol:"₪",
+  rate_from_ils:1, shipping_ils:39, free_shipping_from_ils:500, supported_countries:[]};
 const WA_NUMBER = "972559522534";
-const ils = n => "₪" + n.toLocaleString("he-IL");
+const ils = n => "₪" + Math.round(n).toLocaleString("he-IL");
+const money = n => REGION.currency_symbol + " " + Math.round(n).toLocaleString("he-IL");
+const conv = ilsAmount => ilsAmount * REGION.rate_from_ils;
+const priceOf = p => money(p.price != null ? p.price : conv(p.price_ils));
 const byId = id => PRODUCTS.find(p => p.id === id);
 const $ = id => document.getElementById(id);
 
@@ -474,43 +503,108 @@ function saveFavorites(){ localStorage.setItem("ney_favorites", JSON.stringify(f
 function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
 function updateCounts(){ $("cartCount").textContent = cartCount(); $("favCount").textContent = favorites.length; }
 
+function stars(r){
+  const full = Math.round(r);
+  return "★★★★★".slice(0, full) + "☆☆☆☆☆".slice(0, 5 - full);
+}
 function productCard(p){
   const fav = favorites.includes(p.id) ? " on" : "";
   const heart = favorites.includes(p.id) ? "♥" : "♡";
   return `<article class="product">
-    <div class="p-visual" style="background:${p.gradient}">
+    <div class="p-visual" style="background:${p.gradient}" onclick="openProduct(${p.id})">
       ${p.badge ? `<span class="p-badge">${p.badge}</span>` : ""}
-      <button class="p-fav${fav}" onclick="toggleFavorite(${p.id})" aria-label="מועדפים">${heart}</button>
+      <button class="p-fav${fav}" onclick="event.stopPropagation();toggleFavorite(${p.id})" aria-label="מועדפים">${heart}</button>
       <span>${p.emoji}</span>
+      <img class="p-img" src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.remove()">
     </div>
     <div class="p-body">
       <div class="p-supplier">${p.supplier} · ${p.supplier_region}</div>
-      <div class="p-name">${p.name}</div>
-      <div class="p-rating">★ ${p.rating} <span>(${p.reviews} ביקורות)</span></div>
-      <div class="p-delivery">🚚 ${p.delivery_text}${p.free_shipping ? " · משלוח חינם" : ""}</div>
-      <div class="p-price"><b>${ils(p.price_ils)}</b><s>${ils(p.old_price_ils)}</s><span class="off">-${p.discount_percent}%</span></div>
+      <div class="p-name" onclick="openProduct(${p.id})">${p.name}</div>
+      <div class="stars">${stars(p.rating)} <span class="n">${p.rating} (${p.reviews.toLocaleString("he-IL")})</span></div>
+      <div class="p-price"><span class="off">-${p.discount_percent}%</span><b>${priceOf(p)}</b><s>${money(p.old_price != null ? p.old_price : conv(p.old_price_ils))}</s></div>
+      <div class="p-delivery">${p.free_shipping ? '<span class="prime">✓prime</span> משלוח <b>חינם</b>' : "משלוח בתשלום"} · הגעה תוך <b>${p.delivery_text}</b></div>
       <div class="p-actions">
         <button class="btn" onclick="addToCart(${p.id})">הוסף לעגלה</button>
-        <button class="btn ghost" onclick="openProduct(${p.id})">פרטים</button>
+        <button class="btn buy" onclick="buyNow(${p.id})">קנה עכשיו</button>
       </div>
     </div>
   </article>`;
+}
+function buyNow(id){
+  cart[id] = (cart[id] || 0) + 1;
+  saveCart(); renderCart(); openCheckout();
+}
+function showDeals(){
+  favoritesOnly = false;
+  $("dealsOnly").checked = true;
+  renderShop();
+  document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+}
+function syncSearchCategory(v){
+  $("categorySelect").value = v;
+  document.querySelectorAll('input[name="catFilter"]').forEach(r => r.checked = r.value === v);
+  renderShop();
 }
 
 function renderCategories(){
   $("catGrid").innerHTML = CATEGORIES.map(c =>
     `<button class="cat-card" onclick="filterCategory('${c.id}')"><span class="e">${c.emoji}</span>${c.name}</button>`).join("");
-  $("categorySelect").innerHTML = `<option value="">כל הקטגוריות</option>` +
+  const opts = `<option value="">כל הקטגוריות</option>` +
     CATEGORIES.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+  $("categorySelect").innerHTML = opts;
+  $("searchCategory").innerHTML = `<option value="">הכל</option>` +
+    CATEGORIES.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+  $("catBarLinks").innerHTML = CATEGORIES.map(c =>
+    `<button onclick="filterCategory('${c.id}')">${c.name}</button>`).join("");
+  $("filterCategories").innerHTML =
+    `<label><input type="radio" name="catFilter" value="" checked onchange="syncSearchCategory(this.value)"> כל הקטגוריות</label>` +
+    CATEGORIES.map(c =>
+      `<label><input type="radio" name="catFilter" value="${c.id}" onchange="syncSearchCategory(this.value)"> ${c.emoji} ${c.name}</label>`).join("");
+  const suppliers = [...new Set(PRODUCTS.map(p => p.supplier))];
+  $("filterSuppliers").innerHTML =
+    `<label><input type="radio" name="supplierFilter" value="" checked onchange="renderShop()"> כל הספקים</label>` +
+    suppliers.map(sup =>
+      `<label><input type="radio" name="supplierFilter" value="${sup}" onchange="renderShop()"> ${sup}</label>`).join("");
+  renderHomeCards();
+}
+function renderHomeCards(){
+  const byCat = id => PRODUCTS.find(p => p.category === id);
+  const picks = ["watches","bags","jewelry","perfume"].map(byCat).filter(Boolean);
+  const deals = [...PRODUCTS].sort((a,b)=>b.discount_percent-a.discount_percent).slice(0,6);
+  const top = [...PRODUCTS].sort((a,b)=>b.rating*b.reviews-a.rating*a.reviews).slice(0,4);
+  $("homeCards").innerHTML = `
+    <div class="home-card"><h3>קנו לפי קטגוריה</h3>
+      <div class="mini-grid">${picks.map(p => `
+        <button class="mini-cat" onclick="filterCategory('${p.category}')">
+          <img src="${p.image}" alt="${p.category_name}" loading="lazy" onerror="this.remove()">
+          <span>${p.category_name}</span></button>`).join("")}
+      </div><a href="#categories">כל הקטגוריות ←</a></div>
+    <div class="home-card"><h3>מבצעי היום 🔥</h3>
+      <div class="deal-strip">${deals.map(p => `
+        <img src="${p.image}" alt="${p.name}" title="${p.name} · -${p.discount_percent}%" loading="lazy" onclick="openProduct(${p.id})" onerror="this.remove()">`).join("")}
+      </div><p style="color:var(--red);font-weight:700">עד ${Math.max(...deals.map(p=>p.discount_percent))}% הנחה על מוצרי יוקרה נבחרים</p>
+      <a href="#shop" onclick="showDeals();return false;">לכל המבצעים ←</a></div>
+    <div class="home-card"><h3>מוצרים מובילים</h3>
+      <div class="mini-grid">${top.map(p => `
+        <button class="mini-cat" onclick="openProduct(${p.id})">
+          <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.remove()">
+          <span>${p.name}</span></button>`).join("")}
+      </div><a href="#featured">הנבחרים של הלקוחות ←</a></div>
+    <div class="home-card"><h3>משלוח לישראל ולאפריקה 🌍</h3>
+      <p>מחירים במטבע המקומי, מעקב משלוח והחזרות עד 30 יום. בחרו מדינה למעלה והמחירים יתעדכנו מיד.</p>
+      <p><span class="prime">✓prime</span> משלוח חינם מעל סף המדינה שלכם</p>
+      <a href="#shipping">פרטי משלוח והחזרות ←</a></div>`;
 }
 function filterCategory(id){
   favoritesOnly = false;
   $("categorySelect").value = id;
+  $("searchCategory").value = id;
+  document.querySelectorAll('input[name="catFilter"]').forEach(r => r.checked = r.value === id);
   renderShop();
   document.getElementById("shop").scrollIntoView({behavior:"smooth"});
 }
 function renderFeatured(){
-  const featured = [...PRODUCTS].sort((a,b)=>b.rating*b.reviews - a.rating*a.reviews).slice(0,4);
+  const featured = [...PRODUCTS].sort((a,b)=>b.rating*b.reviews - a.rating*a.reviews).slice(0,8);
   $("featuredGrid").innerHTML = featured.map(productCard).join("");
 }
 function renderShop(){
@@ -518,17 +612,29 @@ function renderShop(){
   if (favoritesOnly) items = items.filter(p => favorites.includes(p.id));
   const q = $("searchInput").value.trim().toLowerCase();
   const cat = $("categorySelect").value;
-  const supplier = $("supplierSelect").value;
+  const supRadio = document.querySelector('input[name="supplierFilter"]:checked');
+  const supplier = supRadio ? supRadio.value : "";
+  const ratingRadio = document.querySelector('input[name="ratingFilter"]:checked');
+  const minRating = ratingRadio ? Number(ratingRadio.value) : 0;
+  const priceRange = $("priceFilter").value;
   const sort = $("sortSelect").value;
   if (q) items = items.filter(p => p.name.toLowerCase().includes(q) || p.search_term.toLowerCase().includes(q) || p.category_name.includes(q));
   if (cat) items = items.filter(p => p.category === cat);
   if (supplier) items = items.filter(p => p.supplier === supplier);
+  if (minRating) items = items.filter(p => p.rating >= minRating);
+  if (priceRange) {
+    const [lo, hi] = priceRange.split("-").map(Number);
+    items = items.filter(p => p.price_ils >= lo && p.price_ils <= hi);
+  }
+  if ($("dealsOnly").checked) items = items.filter(p => p.discount_percent >= 25);
+  if ($("freeShipOnly").checked) items = items.filter(p => p.free_shipping);
   if (sort === "price-asc") items.sort((a,b)=>a.price_ils-b.price_ils);
   if (sort === "price-desc") items.sort((a,b)=>b.price_ils-a.price_ils);
   if (sort === "rating") items.sort((a,b)=>b.rating-a.rating);
   if (sort === "discount") items.sort((a,b)=>b.discount_percent-a.discount_percent);
+  $("resultsCount").innerHTML = `<b>${items.length}</b> תוצאות${q ? ` עבור "<b>${q}</b>"` : ""} · משלוח ל${REGION.country_name_he}`;
   $("shopGrid").innerHTML = items.length ? items.map(productCard).join("")
-    : `<div class="empty">${favoritesOnly ? "עדיין אין מועדפים — לחצו ♡ על מוצר כדי לשמור אותו." : "לא נמצאו מוצרים מתאימים. נסו חיפוש אחר."}</div>`;
+    : `<div class="empty">${favoritesOnly ? "עדיין אין מועדפים — לחצו ♡ על מוצר כדי לשמור אותו." : "לא נמצאו מוצרים מתאימים. נסו חיפוש או סינון אחר."}</div>`;
 }
 function renderSuppliers(){
   $("supplierCards").innerHTML = SUPPLIERS.map(s =>
@@ -542,7 +648,7 @@ function toggleFavorite(id){
 }
 function showFavorites(){
   favoritesOnly = true;
-  $("categorySelect").value = ""; $("supplierSelect").value = ""; $("searchInput").value = "";
+  $("categorySelect").value = ""; $("searchCategory").value = ""; $("searchInput").value = ""; document.querySelectorAll('input[name="catFilter"],input[name="supplierFilter"]').forEach(r => r.checked = r.value === "");
   renderShop();
   document.getElementById("shop").scrollIntoView({behavior:"smooth"});
   toast(favorites.length ? "מציג מועדפים" : "עדיין אין מועדפים");
@@ -550,27 +656,44 @@ function showFavorites(){
 
 function openProduct(id){
   const p = byId(id); if (!p) return;
+  pdQty = 1;
   $("productDetail").innerHTML = `
-    <div class="p-visual" style="background:${p.gradient}">${p.badge ? `<span class="p-badge">${p.badge}</span>` : ""}<span>${p.emoji}</span></div>
-    <div class="p-supplier">${p.supplier} · ${p.supplier_region} · ${p.category_name}</div>
-    <h2 style="margin:6px 0">${p.name}</h2>
-    <div class="p-rating">★ ${p.rating} <span>(${p.reviews} ביקורות)</span></div>
-    <p style="color:var(--muted);margin-top:10px">${p.description}</p>
-    <ul class="specs">${p.specs.map(s => `<li>${s}</li>`).join("")}</ul>
-    <p style="color:var(--muted)">🚚 משלוח: ${p.delivery_text}${p.free_shipping ? " · משלוח חינם" : ""}<br>↩️ החזרות עד 30 יום באריזה המקורית.</p>
-    <div class="p-price" style="margin-top:14px"><b>${ils(p.price_ils)}</b><s>${ils(p.old_price_ils)}</s><span class="off">-${p.discount_percent}%</span></div>
-    <div class="p-actions">
-      <button class="btn" onclick="addToCart(${p.id});closeModal('productModal');openCart()">הוסף לעגלה וצפה</button>
-      <a class="btn ghost" href="${p.supplier_url}" target="_blank" rel="noopener">צפה אצל הספק ↗</a>
+  <div class="pd-layout">
+    <div class="pd-visual" style="background:${p.gradient}">${p.badge ? `<span class="p-badge">${p.badge}</span>` : ""}<span>${p.emoji}</span><img src="${p.image}" alt="${p.name}" onerror="this.remove()"></div>
+    <div class="pd-main">
+      <a href="#shop" onclick="closeModal('productModal');filterCategory('${p.category}');return false;">${p.category_name}</a>
+      <h2>${p.name}</h2>
+      <div class="stars">${stars(p.rating)} <span class="n">${p.rating} · ${p.reviews.toLocaleString("he-IL")} ביקורות</span></div>
+      <hr style="border:none;border-top:1px solid #e3e6e6;margin:14px 0">
+      <div class="p-price"><span class="off">-${p.discount_percent}%</span><b>${priceOf(p)}</b></div>
+      <p style="color:var(--muted);font-size:.9rem">מחיר לפני הנחה: <s>${money(p.old_price != null ? p.old_price : conv(p.old_price_ils))}</s> · כולל מע״מ</p>
+      <p style="margin-top:12px">${p.description}</p>
+      <ul class="specs">${p.specs.map(x => `<li>${x}</li>`).join("")}</ul>
+      <p style="color:var(--muted);font-size:.92rem">ספק ראשי: <b>${p.supplier}</b> (${p.supplier_region}) · <a href="${p.supplier_url}" target="_blank" rel="noopener">צפה אצל הספק ↗</a></p>
     </div>
-    <button class="btn wa" style="width:100%;margin-top:12px;padding:15px;font-size:1.05rem" onclick="waProductOrder(${p.id})">💬 הזמן בוואטסאפ — נשלח לספק</button>
-    <p style="color:var(--muted);font-size:.86rem;margin-top:8px;text-align:center">ההזמנה נשלחת לוואטסאפ של NEY עם פרטי המוצר והספק הראשי (${p.supplier}), ומועברת ישירות לספק.</p>`;
+    <aside class="pd-buy">
+      <div class="p-price"><b>${priceOf(p)}</b></div>
+      <p style="font-size:.92rem">${p.free_shipping ? '<span class="prime">✓prime</span> משלוח <b>חינם</b>' : "משלוח בתשלום לפי מדינה"}<br>הגעה תוך <b>${p.delivery_text}</b> ל${REGION.country_name_he}</p>
+      <p style="color:var(--green);font-weight:700">במלאי</p>
+      <label style="font-size:.92rem">כמות:
+        <span class="qty"><button onclick="pdQty=Math.max(1,pdQty-1);document.getElementById('pdQtyVal').textContent=pdQty">−</button><b id="pdQtyVal">1</b><button onclick="pdQty=Math.min(20,pdQty+1);document.getElementById('pdQtyVal').textContent=pdQty">+</button></span>
+      </label>
+      <button class="btn" onclick="addToCart(${p.id}, pdQty)">הוסף לעגלה</button>
+      <button class="btn buy" onclick="buyNowQty(${p.id})">קנה עכשיו</button>
+      <button class="btn wa" onclick="waProductOrder(${p.id})">💬 הזמן בוואטסאפ — נשלח לספק</button>
+      <p style="color:var(--muted);font-size:.84rem">↩️ החזרות עד 30 יום · 🔒 תשלום מאובטח לאחר אישור<br>ההזמנה בוואטסאפ נשלחת ל-NEY עם פרטי המוצר והספק הראשי (${p.supplier}) ומועברת ישירות לספק.</p>
+    </aside>
+  </div>`;
   $("productModal").classList.add("open");
+}
+function buyNowQty(id){
+  cart[id] = (cart[id] || 0) + pdQty;
+  saveCart(); renderCart(); closeModal("productModal"); openCheckout();
 }
 function closeModal(id){ $(id).classList.remove("open"); }
 
-function addToCart(id){
-  cart[id] = (cart[id] || 0) + 1;
+function addToCart(id, qty){
+  cart[id] = Math.min((cart[id] || 0) + (qty || 1), 20);
   saveCart(); renderCart();
   toast("נוסף לעגלה 🛒 " + byId(id).name);
 }
@@ -581,17 +704,17 @@ function setQty(id, qty){
 function cartTotals(){
   let subtotal = 0;
   for (const [id, qty] of Object.entries(cart)) { const p = byId(Number(id)); if (p) subtotal += p.price_ils * qty; }
-  const shipping = subtotal === 0 ? 0 : (subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING_COST);
+  const shipping = subtotal === 0 ? 0 : (subtotal >= REGION.free_shipping_from_ils ? 0 : REGION.shipping_ils);
   return {subtotal, shipping, total: subtotal + shipping};
 }
 function totalsHtml(){
   const t = cartTotals();
-  const missing = FREE_SHIPPING_FROM - t.subtotal;
+  const missing = REGION.free_shipping_from_ils - t.subtotal;
   return `
-    <div class="row"><span>סכום ביניים</span><span>${ils(t.subtotal)}</span></div>
-    <div class="row"><span>משלוח</span><span>${t.shipping === 0 && t.subtotal > 0 ? '<span class="free-ship">חינם ✦</span>' : ils(t.shipping)}</span></div>
-    ${missing > 0 && t.subtotal > 0 ? `<div class="row"><span>עוד ${ils(missing)} למשלוח חינם</span><span>🚚</span></div>` : ""}
-    <div class="row total"><span>סה״כ לתשלום</span><span>${ils(t.total)}</span></div>`;
+    <div class="row"><span>סכום ביניים</span><span>${money(conv(t.subtotal))}</span></div>
+    <div class="row"><span>משלוח ל${REGION.country_name_he}</span><span>${t.shipping === 0 && t.subtotal > 0 ? '<span class="free-ship">חינם ✦</span>' : money(conv(t.shipping))}</span></div>
+    ${missing > 0 && t.subtotal > 0 ? `<div class="row"><span>עוד ${money(conv(missing))} למשלוח חינם</span><span>🚚</span></div>` : ""}
+    <div class="row total"><span>סה״כ לתשלום</span><span>${money(conv(t.total))}</span></div>`;
 }
 function renderCart(){
   const entries = Object.entries(cart);
@@ -601,11 +724,11 @@ function renderCart(){
     $("cartLines").innerHTML = entries.map(([id, qty]) => {
       const p = byId(Number(id)); if (!p) return "";
       return `<div class="cart-line">
-        <div class="thumb" style="background:${p.gradient}">${p.emoji}</div>
-        <div class="meta"><b>${p.name}</b><small>${p.supplier} · ${ils(p.price_ils)} ליחידה</small>
+        <div class="thumb" style="background:${p.gradient}">${p.emoji}<img src="${p.image}" alt="" loading="lazy" onerror="this.remove()"></div>
+        <div class="meta"><b>${p.name}</b><small>${p.supplier} · ${priceOf(p)} ליחידה</small><small>${p.free_shipping ? "משלוח חינם" : "משלוח בתשלום"} · הגעה תוך ${p.delivery_text}</small>
         <button class="remove" onclick="setQty(${p.id},0)">הסר</button></div>
         <div class="qty"><button onclick="setQty(${p.id},${qty-1})">−</button><b>${qty}</b><button onclick="setQty(${p.id},${qty+1})">+</button></div>
-        <b>${ils(p.price_ils*qty)}</b>
+        <b>${money(conv(p.price_ils*qty))}</b>
       </div>`;
     }).join("");
   }
@@ -624,9 +747,10 @@ function openCheckout(){
 function waProductMessage(p){
   return "הזמנה חדשה מ-NEY 🛍️\n"
     + "מוצר: " + p.name + "\n"
-    + "מחיר: " + ils(p.price_ils) + "\n"
+    + "מחיר: " + priceOf(p) + " (" + ils(p.price_ils) + ")\n"
+    + "מדינת יעד: " + REGION.country_name_he + " (" + REGION.country + ")\n"
     + "ספק ראשי: " + p.supplier + " (" + p.supplier_region + ")\n"
-    + "זמן משלוח לישראל: " + p.delivery_text + "\n"
+    + "זמן משלוח: " + p.delivery_text + "\n"
     + "קישור למוצר אצל הספק: " + p.supplier_url + "\n"
     + "אשמח לאישור ההזמנה והמשך לתשלום.";
 }
@@ -641,14 +765,15 @@ function waCartMessage(items, t){
   for (const [supplier, group] of Object.entries(bySupplier)) {
     msg += "\n\n— ספק ראשי: " + supplier + " (" + group[0].p.supplier_region + ") —";
     for (const {p, qty} of group) {
-      msg += "\n• " + p.name + " × " + qty + " — " + ils(p.price_ils * qty)
-        + "\n  זמן משלוח לישראל: " + p.delivery_text
+      msg += "\n• " + p.name + " × " + qty + " — " + money(conv(p.price_ils * qty)) + " (" + ils(p.price_ils * qty) + ")"
+        + "\n  זמן משלוח: " + p.delivery_text
         + "\n  קישור למוצר אצל הספק: " + p.supplier_url;
     }
   }
-  msg += "\n\nסכום ביניים: " + ils(t.subtotal)
-    + "\nמשלוח: " + (t.shipping === 0 ? "חינם" : ils(t.shipping))
-    + "\nסה״כ: " + ils(t.total)
+  msg += "\n\nמדינת יעד: " + REGION.country_name_he + " (" + REGION.country + ")"
+    + "\nסכום ביניים: " + money(conv(t.subtotal)) + " (" + ils(t.subtotal) + ")"
+    + "\nמשלוח: " + (t.shipping === 0 ? "חינם" : money(conv(t.shipping)) + " (" + ils(t.shipping) + ")")
+    + "\nסה״כ: " + money(conv(t.total)) + " (" + ils(t.total) + ")"
     + "\nאשמח לאישור ההזמנה והמשך לתשלום.";
   return msg;
 }
@@ -673,34 +798,54 @@ $("checkoutForm").addEventListener("submit", async e => {
     $("checkoutForm").style.display = "none";
     const s = $("orderSuccess"); s.style.display = "";
     s.innerHTML = `<div style="font-size:3rem">🎉</div>
-      <h3 style="color:var(--gold2);margin:10px 0">ההזמנה התקבלה!</h3>
-      <p>מספר הזמנה: <b style="color:var(--gold2)">${body.order_id}</b><br>
-      סה״כ: <b>${ils(body.total_ils)}</b> (משלוח: ${body.shipping_ils === 0 ? "חינם" : ils(body.shipping_ils)})</p>
+      <h3 style="color:var(--green);margin:10px 0">ההזמנה התקבלה! ✓</h3>
+      <p>מספר הזמנה: <b>${body.order_id}</b><br>
+      מדינת יעד: <b>${body.country_name_he || REGION.country_name_he}</b><br>
+      סה״כ: <b>${body.currency_symbol || "₪"} ${Math.round(body.total != null ? body.total : body.total_ils).toLocaleString("he-IL")}</b> (משלוח: ${body.shipping_ils === 0 ? "חינם" : (body.currency_symbol || "₪") + " " + Math.round(body.shipping).toLocaleString("he-IL")})</p>
       <p style="color:var(--muted);margin-top:10px">${body.message}</p>
       <button class="btn" style="margin-top:18px" onclick="closeModal('checkoutModal')">סגירה</button>`;
   } catch (err) {
     toast("⚠️ " + err.message);
   } finally {
-    btn.disabled = false; btn.textContent = "שליחת הזמנה ✦";
+    btn.disabled = false; btn.textContent = "אישור הזמנה";
   }
 });
 
-async function init(){
-  const sparkles = $("sparkles");
-  for (let i = 0; i < 36; i++) {
-    const s = document.createElement("i");
-    s.style.left = Math.random()*100 + "vw";
-    s.style.animationDelay = (Math.random()*9) + "s";
-    s.style.animationDuration = (7 + Math.random()*7) + "s";
-    sparkles.appendChild(s);
-  }
+function fillCountrySelects(){
+  const opts = (REGION.supported_countries || []).map(c =>
+    `<option value="${c.code}"${c.code === REGION.country ? " selected" : ""}>${c.name_he} · ${c.currency}</option>`).join("");
+  $("countrySelect").innerHTML = opts;
+  $("checkoutCountry").innerHTML = opts;
+  $("deliverTo").textContent = REGION.country_name_he;
+  $("trustShipping").textContent = "🚚 משלוח חינם מעל " + money(conv(REGION.free_shipping_from_ils)) + " ל" + REGION.country_name_he;
+}
+async function loadCatalog(country){
+  const res = await fetch("/products?country=" + encodeURIComponent(country));
+  const data = await res.json();
+  PRODUCTS = data.products; CATEGORIES = data.categories; SUPPLIERS = data.suppliers;
+  if (data.region) REGION = data.region;
+}
+async function changeCountry(code){
   try {
-    const res = await fetch("/products");
-    const data = await res.json();
-    PRODUCTS = data.products; CATEGORIES = data.categories; SUPPLIERS = data.suppliers;
+    await loadCatalog(code);
+    fillCountrySelects();
+    renderCategories(); renderFeatured(); renderShop(); renderCart();
+    toast("מדינת משלוח: " + REGION.country_name_he + " · " + REGION.currency);
+  } catch (e) { toast("⚠️ לא הצלחנו לעדכן מדינה"); }
+}
+async function init(){
+  try {
+    let country = "IL";
+    try {
+      const r = await fetch("/region");
+      const region = await r.json();
+      if (region && region.country) { REGION = region; country = region.country; }
+    } catch (e) { /* ברירת מחדל ישראל */ }
+    await loadCatalog(country);
   } catch (e) {
     toast("⚠️ לא הצלחנו לטעון את הקטלוג");
   }
+  fillCountrySelects();
   renderCategories(); renderFeatured(); renderShop(); renderSuppliers();
   updateCounts(); renderCart();
 }

@@ -192,6 +192,29 @@ footer{background:var(--navy2);color:#ddd}
 .wa-float{position:fixed;bottom:22px;left:16px;z-index:80;background:#25d366;color:#fff;font-weight:700;border-radius:999px;padding:13px 21px;box-shadow:0 8px 24px rgba(37,211,102,.45);display:flex;align-items:center;gap:8px}
 .wa-float:hover{color:#fff;text-decoration:none}
 .wa-num{font-weight:700;direction:ltr;unicode-bidi:embed}
+/* ===== account / connected / share ===== */
+.account-wrap{position:relative}
+.account-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:#fff;color:var(--ink);border-radius:8px;box-shadow:0 10px 32px rgba(0,0,0,.35);min-width:240px;padding:16px;z-index:95;display:none}
+.account-menu.open{display:block}
+.account-menu .who{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.account-menu .who img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.account-menu a,.account-menu button.menu-item{display:block;width:100%;text-align:right;background:none;border:none;color:var(--ink);padding:9px 6px;font-size:.95rem;border-radius:4px}
+.account-menu a:hover,.account-menu button.menu-item:hover{background:#f0f2f2;text-decoration:none;color:var(--link2)}
+.btn.google{background:#fff;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.btn.google:hover{background:#f7fafa}
+.btn.google .g{font-weight:800;font-size:1.15rem;background:linear-gradient(90deg,#4285f4,#ea4335,#fbbc05,#34a853);-webkit-background-clip:text;background-clip:text;color:transparent}
+.avatar{width:24px;height:24px;border-radius:50%;object-fit:cover;vertical-align:-6px;margin-inline-end:5px}
+.share-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.share-row .lbl{font-weight:700;font-size:.9rem}
+.share-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-size:.88rem;font-weight:600;color:var(--ink)}
+.share-btn:hover{background:#f0f2f2}
+.connected-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.connected-card{background:#fff;border:1px solid #e3e6e6;border-radius:4px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px}
+.connected-card h3{font-size:1.08rem}
+.connected-card p{color:var(--muted);font-size:.9rem;flex:1}
+.connected-card .soon{color:var(--muted);font-size:.85rem;font-weight:700}
+.order-line{border:1px solid #e3e6e6;border-radius:8px;padding:14px;margin-bottom:11px;text-align:right}
+.order-line small{color:var(--muted);display:block}
 .toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%) translateY(16px);background:#067d62;color:#fff;font-weight:700;border-radius:8px;padding:12px 24px;z-index:130;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .toast.show{opacity:1;transform:translateX(-50%)}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:70;background:#fff;border-top:1px solid var(--line);display:none;box-shadow:0 -2px 10px rgba(0,0,0,.12)}
@@ -231,7 +254,12 @@ footer{background:var(--navy2);color:#ddd}
       <button type="submit" aria-label="חיפוש">🔍</button>
     </form>
     <select class="country-select" id="countrySelect" onchange="changeCountry(this.value)" aria-label="מדינת משלוח" style="background:#232f3e;color:#fff;border:1px solid #555;border-radius:4px;padding:9px 6px;font-family:inherit;max-width:138px"></select>
-    <a class="top-link account" href="#contact"><span class="small">שלום, התחברו</span><span class="big">חשבון ורשימות ▾</span></a>
+    <div class="account-wrap">
+      <button class="top-link account" id="accountBtn" onclick="toggleAccountMenu(event)" aria-haspopup="true">
+        <span class="small" id="accountSmall">שלום, התחברו</span><span class="big" id="accountBig">חשבון ורשימות ▾</span>
+      </button>
+      <div class="account-menu" id="accountMenu"></div>
+    </div>
     <button class="top-link" onclick="showFavorites()"><span class="small">המועדפים שלי</span><span class="big">♡ <span id="favCount">0</span></span></button>
     <button class="cart-btn" onclick="openCart()" aria-label="עגלת קניות"><span class="ico">🛒</span><span class="count" id="cartCount">0</span><span>עגלה</span></button>
   </div></div>
@@ -239,7 +267,7 @@ footer{background:var(--navy2);color:#ddd}
     <button onclick="filterCategory('')">☰ הכל</button>
     <button class="deals" onclick="showDeals()">מבצעי היום</button>
     <span id="catBarLinks" style="display:contents"></span>
-    <a href="#suppliers">ספקים</a><a href="#shipping">משלוחים והחזרות</a>
+    <a href="#suppliers">ספקים</a><a href="#connected">האתרים המחוברים</a><a href="#shipping">משלוחים והחזרות</a>
     <a href="#faq">שירות לקוחות</a><a href="#about">אודות NEY</a><a href="#contact">צור קשר</a>
   </div></nav>
 </header>
@@ -396,6 +424,13 @@ footer{background:var(--navy2);color:#ddd}
     <details><summary>המוצרים מקוריים?</summary><p>אנחנו עובדים עם ספקים מדורגים וספקי בוטיק, ובמוצרי יוקרה נבחרים מצורפת תעודת מקוריות. בכל מוצר יש קישור לצפייה אצל הספק.</p></details>
   </section>
 
+  <section id="connected" class="panel-sec">
+    <h2 class="section-title">האתרים המחוברים לחנות 🔗</h2>
+    <p class="section-sub">כל האתרים ש-NEY מחוברת אליהם במקום אחד: הספקים שלנו, וואטסאפ העסק והרשתות החברתיות. התחברו עם Google כדי לראות את ההזמנות שלכם ולשמור מועדפים.</p>
+    <div id="accountCta" style="margin-bottom:18px"></div>
+    <div class="connected-grid" id="connectedGrid"></div>
+  </section>
+
   <section id="contact" class="panel-sec">
     <h2 class="section-title">צור קשר</h2>
     <p class="section-sub">שאלה על מוצר, הזמנה או שיתוף פעולה עם ספקים? כתבו לנו ונחזור אליכם.</p>
@@ -412,6 +447,7 @@ footer{background:var(--navy2);color:#ddd}
     <div><h4>הכירו אותנו</h4><a href="#about">אודות NEY</a><a href="#strategy">אסטרטגיית החנות</a><a href="#suppliers">הספקים שלנו</a></div>
     <div><h4>קנו איתנו</h4><a href="#shop">כל המוצרים</a><a href="#categories">קטגוריות</a><a href="#featured">מוצרים מובילים</a></div>
     <div><h4>שירות לקוחות</h4><a href="#faq">שאלות נפוצות</a><a href="#shipping">משלוחים והחזרות</a><a href="#contact">צור קשר</a></div>
+    <div><h4>האתרים המחוברים</h4><a href="#connected">כל האתרים המחוברים</a><a href="https://www.amazon.com" target="_blank" rel="noopener">Amazon</a><a href="https://www.temu.com" target="_blank" rel="noopener">Temu</a><a href="https://www.aliexpress.com" target="_blank" rel="noopener">AliExpress</a><span id="footerSocial"></span></div>
     <div><h4>ספקים ושותפים</h4><a href="#suppliers">Amazon · AliExpress · Temu</a><a href="#contact">הצטרפות כספק</a><a href="https://wa.me/972559522534" target="_blank" rel="noopener">וואטסאפ: <span class="wa-num">055-952-2534</span></a></div>
   </div>
   <div class="footer-base">
@@ -426,7 +462,7 @@ footer{background:var(--navy2);color:#ddd}
   <a href="#shop"><span class="e">🛍️</span>חנות</a>
   <button onclick="showFavorites()"><span class="e">♡</span>מועדפים</button>
   <button onclick="openCart()"><span class="e">🛒</span>עגלה</button>
-  <a href="#contact"><span class="e">💬</span>קשר</a>
+  <button onclick="openAccount()"><span class="e">👤</span>חשבון</button>
 </div></nav>
 
 <a class="wa-float" href="https://wa.me/972559522534?text=%D7%A9%D7%9C%D7%95%D7%9D%20NEY%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%9E%D7%95%D7%A6%D7%A8" target="_blank" rel="noopener" aria-label="שיחה בוואטסאפ עם NEY"><span class="wa-ico">💬</span>וואטסאפ</a>
@@ -477,6 +513,23 @@ footer{background:var(--navy2);color:#ddd}
   </div>
 </div>
 
+<div class="modal" id="accountModal">
+  <div class="backdrop" onclick="closeModal('accountModal')"></div>
+  <div class="box" style="max-width:460px">
+    <button class="close-x" onclick="closeModal('accountModal')">✕</button>
+    <div id="accountBox"></div>
+  </div>
+</div>
+
+<div class="modal" id="ordersModal">
+  <div class="backdrop" onclick="closeModal('ordersModal')"></div>
+  <div class="box" style="max-width:640px">
+    <button class="close-x" onclick="closeModal('ordersModal')">✕</button>
+    <h2 style="font-weight:500;margin-bottom:14px">ההזמנות שלי</h2>
+    <div id="ordersList"><p style="color:var(--muted)">טוען…</p></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 <script>
 let PRODUCTS = [], CATEGORIES = [], SUPPLIERS = [];
@@ -487,6 +540,31 @@ let pdQty = 1;
 let REGION = {country:"IL", country_name_he:"ישראל", currency:"ILS", currency_symbol:"₪",
   rate_from_ils:1, shipping_ils:39, free_shipping_from_ils:500, supported_countries:[]};
 const WA_NUMBER = "972559522534";
+let AUTH = {authenticated:false, google_enabled:false, user:null};
+// כתובות הרשתות החברתיות של NEY — למלא כאן כשיהיו חשבונות אמיתיים.
+// ריק = הכרטיס מציג "בקרוב" ולא ממציא חשבון. ראו README.
+const SOCIAL_LINKS = {
+  instagram: "",  // למשל "https://instagram.com/ney.store"
+  tiktok: "",     // למשל "https://tiktok.com/@ney.store"
+  youtube: "",    // למשל "https://youtube.com/@ney-store"
+  facebook: "",   // למשל "https://facebook.com/ney.store"
+  telegram: "",   // למשל "https://t.me/ney_store"
+  threads: ""     // למשל "https://threads.net/@ney.store"
+};
+const SOCIAL_SITES = [
+  {key:"instagram", name:"Instagram", emoji:"📸", desc:"מוצרי יוקרה, מבצעים ומאחורי הקלעים של NEY."},
+  {key:"tiktok", name:"TikTok", emoji:"🎵", desc:"סרטוני מוצרים קצרים ומבצעי היום."},
+  {key:"youtube", name:"YouTube", emoji:"▶️", desc:"סקירות מוצרים ומדריכי קנייה."},
+  {key:"facebook", name:"Facebook", emoji:"👍", desc:"עדכונים, מבצעים ושירות לקוחות."},
+  {key:"telegram", name:"Telegram", emoji:"✈️", desc:"ערוץ מבצעים והתראות על מוצרים חדשים."},
+  {key:"threads", name:"Threads", emoji:"🧵", desc:"עדכונים קצרים מהחנות."}
+];
+const SUPPLIER_SITES = [
+  {name:"Amazon", emoji:"🛒", url:"https://www.amazon.com/s?k=luxury", desc:"ספק ראשי — משלוח בינלאומי עם מעקב לישראל ולאפריקה."},
+  {name:"Temu", emoji:"🧡", url:"https://www.temu.com/search_result.html?search_key=luxury", desc:"מבצעים תכופים ומשלוח מהיר יחסית."},
+  {name:"AliExpress", emoji:"🌏", url:"https://www.aliexpress.com/wholesale?SearchText=luxury", desc:"מבחר עצום ומחירים נמוכים, משלוח עם מעקב."},
+  {name:"Global Luxury", emoji:"💎", url:"https://www.google.com/search?q=luxury+buy+ship+to+israel", desc:"ספקי בוטיק מאירופה ומדובאי, אריזת מתנה ותעודת מקוריות."}
+];
 const ils = n => "₪" + Math.round(n).toLocaleString("he-IL");
 const money = n => REGION.currency_symbol + " " + Math.round(n).toLocaleString("he-IL");
 const conv = ilsAmount => ilsAmount * REGION.rate_from_ils;
@@ -518,7 +596,7 @@ function productCard(p){
       <img class="p-img" src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.remove()">
     </div>
     <div class="p-body">
-      <div class="p-supplier">${p.supplier} · ${p.supplier_region}</div>
+      <div class="p-supplier">ספק: <b>${p.supplier}</b> · ${p.supplier_region} · <a href="${p.supplier_url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">צפה אצל הספק ↗</a></div>
       <div class="p-name" onclick="openProduct(${p.id})">${p.name}</div>
       <div class="stars">${stars(p.rating)} <span class="n">${p.rating} (${p.reviews.toLocaleString("he-IL")})</span></div>
       <div class="p-price"><span class="off">-${p.discount_percent}%</span><b>${priceOf(p)}</b><s>${money(p.old_price != null ? p.old_price : conv(p.old_price_ils))}</s></div>
@@ -638,7 +716,128 @@ function renderShop(){
 }
 function renderSuppliers(){
   $("supplierCards").innerHTML = SUPPLIERS.map(s =>
-    `<div class="info-card"><h3>✦ ${s.name}</h3><p><b>אזור:</b> ${s.region}<br><b>משלוח:</b> ${s.delivery}</p><p style="margin-top:8px">${s.note}</p></div>`).join("");
+    `<div class="info-card"><h3>✦ ${s.name}</h3><p><b>אזור:</b> ${s.region}<br><b>משלוח:</b> ${s.delivery}</p><p style="margin-top:8px">${s.note}</p><p style="margin-top:10px"><a class="btn small ghost" href="${(s.search_url || "#").replace("{q}", "luxury")}" target="_blank" rel="noopener">לחנות ${s.name} ↗</a></p></div>`).join("");
+}
+function googleButtonHtml(){
+  return AUTH.google_enabled
+    ? `<a class="btn google" href="/auth/google/login"><span class="g">G</span> התחברות עם Google</a>`
+    : `<button class="btn google" onclick="toast('ההתחברות עם Google תופעל בקרוב')"><span class="g">G</span> התחברות עם Google</button>`;
+}
+function renderConnected(){
+  const social = SOCIAL_SITES.map(site => {
+    const url = SOCIAL_LINKS[site.key];
+    return `<div class="connected-card"><h3>${site.emoji} ${site.name}</h3><p>${site.desc}</p>
+      ${url ? `<a class="btn small ghost" href="${url}" target="_blank" rel="noopener">לדף ה-${site.name} של NEY ↗</a>`
+            : `<span class="soon">החשבון של NEY יתווסף בקרוב</span>`}</div>`;
+  }).join("");
+  $("connectedGrid").innerHTML =
+    SUPPLIER_SITES.map(site =>
+      `<div class="connected-card"><h3>${site.emoji} ${site.name}</h3><p>${site.desc}</p>
+       <a class="btn small ghost" href="${site.url}" target="_blank" rel="noopener">לחנות ${site.name} ↗</a></div>`).join("")
+    + `<div class="connected-card"><h3>💬 וואטסאפ העסק</h3><p>הזמנות ושירות לקוחות ישירות מול NEY: <span class="wa-num">055-952-2534</span></p>
+       <a class="btn small wa" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("שלום NEY, אשמח לפרטים על מוצר")}" target="_blank" rel="noopener">פתחו שיחה בוואטסאפ</a></div>`
+    + social;
+  $("footerSocial").innerHTML = SOCIAL_SITES.filter(site => SOCIAL_LINKS[site.key])
+    .map(site => `<a href="${SOCIAL_LINKS[site.key]}" target="_blank" rel="noopener">${site.name}</a>`).join("");
+  $("accountCta").innerHTML = AUTH.authenticated
+    ? `<p>שלום <b>${AUTH.user.name || AUTH.user.email}</b> 👋 <button class="btn small" onclick="openMyOrders()">ההזמנות שלי</button> <button class="btn small ghost" onclick="showFavorites()">המועדפים שלי ♡</button></p>`
+    : `<div style="max-width:360px">${googleButtonHtml()}<p style="color:var(--muted);font-size:.88rem;margin-top:8px">התחברות אחת עם Google — וההזמנות והמועדפים שלכם נשמרים בחשבון.</p></div>`;
+}
+function renderAccount(){
+  const menu = $("accountMenu");
+  if (AUTH.authenticated && AUTH.user) {
+    const first = (AUTH.user.name || AUTH.user.email || "").split(" ")[0];
+    $("accountSmall").textContent = "שלום, " + first;
+    $("accountBig").innerHTML = (AUTH.user.picture ? `<img class="avatar" src="${AUTH.user.picture}" alt="">` : "") + "החשבון שלי ▾";
+    menu.innerHTML = `<div class="who">${AUTH.user.picture ? `<img src="${AUTH.user.picture}" alt="">` : "<span style='font-size:2rem'>👤</span>"}
+        <div><b>${AUTH.user.name || ""}</b><br><small style="color:var(--muted)">${AUTH.user.email || ""}</small></div></div>
+      <button class="menu-item" onclick="closeAccountMenu();openMyOrders()">📦 ההזמנות שלי</button>
+      <button class="menu-item" onclick="closeAccountMenu();showFavorites()">♡ המועדפים שלי</button>
+      <a href="#connected" onclick="closeAccountMenu()">🔗 האתרים המחוברים</a>
+      <button class="menu-item" onclick="logout()">🚪 התנתקות</button>`;
+  } else {
+    $("accountSmall").textContent = "שלום, התחברו";
+    $("accountBig").textContent = "חשבון ורשימות ▾";
+    menu.innerHTML = `${googleButtonHtml()}
+      <p style="color:var(--muted);font-size:.86rem;margin:10px 0">התחברו כדי לראות הזמנות ולשמור מועדפים.</p>
+      <button class="menu-item" onclick="closeAccountMenu();showFavorites()">♡ המועדפים שלי</button>
+      <a href="#connected" onclick="closeAccountMenu()">🔗 האתרים המחוברים</a>`;
+  }
+  renderConnected();
+}
+function toggleAccountMenu(e){
+  e.stopPropagation();
+  $("accountMenu").classList.toggle("open");
+}
+function closeAccountMenu(){ $("accountMenu").classList.remove("open"); }
+document.addEventListener("click", e => {
+  if (!$("accountMenu").contains(e.target)) closeAccountMenu();
+});
+function openAccount(){
+  $("accountBox").innerHTML = AUTH.authenticated && AUTH.user
+    ? `<div class="who" style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+         ${AUTH.user.picture ? `<img src="${AUTH.user.picture}" alt="" style="width:52px;height:52px;border-radius:50%">` : "<span style='font-size:2.4rem'>👤</span>"}
+         <div><b style="font-size:1.15rem">${AUTH.user.name || ""}</b><br><small style="color:var(--muted)">${AUTH.user.email || ""}</small></div></div>
+       <button class="btn" style="width:100%;margin-bottom:10px" onclick="closeModal('accountModal');openMyOrders()">📦 ההזמנות שלי</button>
+       <button class="btn ghost" style="width:100%;margin-bottom:10px" onclick="closeModal('accountModal');showFavorites()">♡ המועדפים שלי</button>
+       <button class="btn ghost" style="width:100%" onclick="logout()">🚪 התנתקות</button>`
+    : `<h2 style="font-weight:500;margin-bottom:8px">התחברות ל-NEY</h2>
+       <p style="color:var(--muted);margin-bottom:18px">התחברות אחת עם חשבון Google — בלי סיסמה חדשה. ההזמנות והמועדפים שלכם יישמרו בחשבון.</p>
+       ${googleButtonHtml()}
+       <p style="color:var(--muted);font-size:.86rem;margin-top:14px;text-align:center">אפשר גם לקנות כאורח — העגלה והוואטסאפ עובדים בלי התחברות.</p>`;
+  $("accountModal").classList.add("open");
+}
+async function logout(){
+  try { await fetch("/auth/logout", {method:"POST"}); } catch (e) {}
+  AUTH = {authenticated:false, google_enabled:AUTH.google_enabled, user:null};
+  closeAccountMenu(); closeModal("accountModal"); renderAccount();
+  toast("התנתקתם. נתראה בקרוב 👋");
+}
+async function openMyOrders(){
+  if (!AUTH.authenticated) { openAccount(); return; }
+  $("ordersList").innerHTML = `<p style="color:var(--muted)">טוען…</p>`;
+  $("ordersModal").classList.add("open");
+  try {
+    const res = await fetch("/auth/me/orders");
+    const data = await res.json();
+    if (!res.ok) throw new Error((data.error && data.error.message) || "טעינת ההזמנות נכשלה");
+    $("ordersList").innerHTML = data.count ? data.orders.map(o => `
+      <div class="order-line"><b>${o.id}</b> · ${o.status === "new" ? "חדשה" : o.status}
+        <small>${new Date(o.created_at).toLocaleString("he-IL")} · משלוח ל${o.country} · סה״כ ${ils(o.total_ils)}</small>
+        <small>${o.items.map(i => `${i.name} × ${i.quantity}`).join(" · ")}</small></div>`).join("")
+      : `<p style="color:var(--muted);text-align:center;padding:20px 0">עדיין אין הזמנות בחשבון.<br>הזמנה שתבצעו כשאתם מחוברים תופיע כאן 📦</p>`;
+  } catch (err) {
+    $("ordersList").innerHTML = `<p style="color:var(--red)">⚠️ ${err.message}</p>`;
+  }
+}
+async function loadAuth(){
+  try {
+    const res = await fetch("/auth/me");
+    const data = await res.json();
+    if (data && typeof data.authenticated === "boolean") AUTH = data;
+  } catch (e) { /* החנות עובדת גם בלי התחברות */ }
+  renderAccount();
+  if (AUTH.authenticated && AUTH.user) {
+    const form = $("checkoutForm");
+    if (form) {
+      if (!form.customer_name.value) form.customer_name.value = AUTH.user.name || "";
+      if (!form.email.value) form.email.value = AUTH.user.email || "";
+    }
+  }
+}
+function productShareUrl(p){ return location.origin + "/?product=" + p.id; }
+function shareProduct(id, network){
+  const p = byId(id); if (!p) return;
+  const url = productShareUrl(p);
+  const text = p.name + " ב-NEY — " + priceOf(p) + " ✦";
+  if (network === "whatsapp") window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + url), "_blank");
+  else if (network === "telegram") window.open("https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text), "_blank");
+  else if (network === "facebook") window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url), "_blank");
+  else if (network === "copy") {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => toast("הקישור הועתק 🔗"), () => toast(url));
+    } else toast(url);
+  }
 }
 
 function toggleFavorite(id){
@@ -670,6 +869,12 @@ function openProduct(id){
       <p style="margin-top:12px">${p.description}</p>
       <ul class="specs">${p.specs.map(x => `<li>${x}</li>`).join("")}</ul>
       <p style="color:var(--muted);font-size:.92rem">ספק ראשי: <b>${p.supplier}</b> (${p.supplier_region}) · <a href="${p.supplier_url}" target="_blank" rel="noopener">צפה אצל הספק ↗</a></p>
+      <div class="share-row"><span class="lbl">שתפו:</span>
+        <button class="share-btn" onclick="shareProduct(${p.id},'whatsapp')">💬 וואטסאפ</button>
+        <button class="share-btn" onclick="shareProduct(${p.id},'telegram')">✈️ טלגרם</button>
+        <button class="share-btn" onclick="shareProduct(${p.id},'facebook')">👍 פייסבוק</button>
+        <button class="share-btn" onclick="shareProduct(${p.id},'copy')">🔗 העתקת קישור</button>
+      </div>
     </div>
     <aside class="pd-buy">
       <div class="p-price"><b>${priceOf(p)}</b></div>
@@ -848,6 +1053,12 @@ async function init(){
   fillCountrySelects();
   renderCategories(); renderFeatured(); renderShop(); renderSuppliers();
   updateCounts(); renderCart();
+  await loadAuth();
+  const params = new URLSearchParams(location.search);
+  if (params.get("auth") === "success") toast("התחברתם עם Google 🎉 שלום" + (AUTH.user && AUTH.user.name ? " " + AUTH.user.name.split(" ")[0] : "") + "!");
+  if (params.get("auth_error")) toast("ההתחברות בוטלה — אפשר לנסות שוב");
+  const sharedId = Number(params.get("product"));
+  if (sharedId && byId(sharedId)) openProduct(sharedId);
 }
 init();
 </script>

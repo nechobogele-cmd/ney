@@ -1,7 +1,8 @@
 """NEY — חנות דיגיטלית למוצרי יוקרה ללקוחות בישראל.
 
 FastAPI + אתר סטטי בעמוד אחד. הזמנות נשמרות ב-SQLite מקומי.
-אין סודות בקוד; קונפיגורציה מ-env בלבד (NEY_DB_PATH, PORT).
+אין סודות בקוד; קונפיגורציה מ-env בלבד (NEY_DB_PATH, PORT,
+GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SESSION_SECRET, APP_BASE_URL).
 """
 import asyncio
 import json
@@ -12,10 +13,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from app import auth
 from app.catalog import CATEGORIES, PRODUCTS, PRODUCT_BY_ID, SUPPLIERS
 from app.regions import (COUNTRIES, client_ip, convert, detect_country,
                          lookup_country_by_ip, region_info, shipping_for,
@@ -24,7 +26,7 @@ from app.regions import (COUNTRIES, client_ip, convert, detect_country,
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
 
-app = FastAPI(title="NEY — חנות יוקרה דיגיטלית", version="1.0.0")
+app = FastAPI(title="NEY — חנות יוקרה דיגיטלית", version="1.1.0")
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
@@ -70,11 +72,14 @@ def get_db() -> sqlite3.Connection:
         )
         """
     )
+    auth.ensure_users_table(conn)
     cols = {row[1] for row in conn.execute("PRAGMA table_info(orders)")}
     if "country" not in cols:
         conn.execute("ALTER TABLE orders ADD COLUMN country TEXT NOT NULL DEFAULT 'IL'")
     if "currency" not in cols:
         conn.execute("ALTER TABLE orders ADD COLUMN currency TEXT NOT NULL DEFAULT 'ILS'")
+    if "user_id" not in cols:
+        conn.execute("ALTER TABLE orders ADD COLUMN user_id INTEGER")
     conn.commit()
     return conn
 
@@ -98,7 +103,94 @@ async def home() -> FileResponse:
 
 @app.get("/health")
 async def health() -> dict:
-    return {"status": "ok", "service": "NEY", "version": "1.0.0"}
+    return {"status": "ok", "service": "NEY", "version": "1.1.0"}
+
+
+def current_user(request: Request) -> dict | None:
+    payload = auth.unsign_payload(request.cookies.get(auth.SESSION_COOKIE))
+    if not payload or not isinstance(payload.get("uid"), int):
+        return None
+    conn = get_db()
+    try:
+        return auth.user_by_id(conn, payload["uid"])
+    finally:
+        conn.close()
+
+
+@app.get("/auth/me")
+async def auth_me(request: Request) -> dict:
+    user = current_user(request)
+    return {"authenticated": user is not None,
+            "google_enabled": auth.google_enabled(),
+            "user": auth.public_user(user)}
+
+
+@app.get("/auth/google/login")
+async def google_login(request: Request):
+    if not auth.google_enabled():
+        return error(503, "google_not_enabled",
+                     "ההתחברות עם Google תופעל בקרוב")
+    url, cookie = auth.build_login_redirect(request)
+    response = RedirectResponse(url, status_code=302)
+    response.set_cookie(auth.OAUTH_COOKIE, cookie,
+                        **auth.cookie_kwargs(request, auth.OAUTH_MAX_AGE))
+    return response
+
+
+@app.get("/auth/google/callback")
+async def google_callback(request: Request, code: str = "", state: str = ""):
+    # Google מחזיר ?error=access_denied אם המשתמש ביטל.
+    if request.query_params.get("error"):
+        return RedirectResponse("/?auth_error=cancelled", status_code=302)
+    payload = auth.unsign_payload(request.cookies.get(auth.OAUTH_COOKIE))
+    if not code or not payload or not state \
+            or not secrets.compare_digest(str(payload.get("state", "")), state):
+        return error(401, "google_auth_failed",
+                     "ההתחברות נכשלה — נסו שוב מהאתר")
+    try:
+        claims = auth.exchange_code(request, code, str(payload.get("verifier", "")))
+    except auth.AuthError as exc:
+        return error(exc.status_code, exc.code, exc.message)
+    conn = get_db()
+    try:
+        user = auth.upsert_user(conn, claims)
+    finally:
+        conn.close()
+    response = RedirectResponse("/?auth=success", status_code=302)
+    response.set_cookie(auth.SESSION_COOKIE, auth.make_session_cookie(user["id"]),
+                        **auth.cookie_kwargs(request, auth.SESSION_MAX_AGE))
+    response.delete_cookie(auth.OAUTH_COOKIE, path="/")
+    return response
+
+
+@app.post("/auth/logout")
+async def auth_logout(request: Request):
+    response = JSONResponse({"ok": True, "authenticated": False})
+    response.delete_cookie(auth.SESSION_COOKIE, path="/",
+                           httponly=True, samesite="lax",
+                           secure=auth.app_base_url(request).startswith("https://"))
+    return response
+
+
+@app.get("/auth/me/orders")
+async def my_orders(request: Request):
+    user = current_user(request)
+    if user is None:
+        return error(401, "unauthorized",
+                     "Login required — התחברות נדרשת להזמנות שלי")
+    conn = get_db()
+    try:
+        rows = conn.execute(
+            "SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC",
+            (user["id"],)).fetchall()
+    finally:
+        conn.close()
+    orders = []
+    for row in rows:
+        data = dict(row)
+        data["items"] = json.loads(data.pop("items_json"))
+        orders.append(data)
+    return {"count": len(orders), "orders": orders}
 
 
 @app.get("/region")
@@ -205,7 +297,7 @@ class OrderIn(BaseModel):
 
 
 @app.post("/orders", status_code=201)
-async def create_order(order: OrderIn):
+async def create_order(order: OrderIn, request: Request):
     code = resolve_country(order.country)
     if code is None:
         return error(400, "invalid_country",
@@ -230,6 +322,7 @@ async def create_order(order: OrderIn):
         })
     shipping = shipping_for(code, subtotal)
     total = subtotal + shipping
+    user = current_user(request)
     order_id = "NEY-" + secrets.token_hex(3).upper()
     created_at = datetime.now(timezone.utc).isoformat()
     conn = get_db()
@@ -237,13 +330,13 @@ async def create_order(order: OrderIn):
         conn.execute(
             "INSERT INTO orders (id, created_at, customer_name, phone, email,"
             " city, address, notes, items_json, subtotal_ils, shipping_ils,"
-            " total_ils, status, country, currency)"
-            " VALUES (?,?,?,?,?,?,?,?,?,?,?,?, 'new', ?, ?)",
+            " total_ils, status, country, currency, user_id)"
+            " VALUES (?,?,?,?,?,?,?,?,?,?,?,?, 'new', ?, ?, ?)",
             (order_id, created_at, order.customer_name.strip(),
              order.phone.strip(), order.email.strip(), order.city.strip(),
              order.address.strip(), order.notes.strip(),
              json.dumps(lines, ensure_ascii=False), subtotal, shipping, total,
-             code, zone["currency"]),
+             code, zone["currency"], user["id"] if user else None),
         )
         conn.commit()
     finally:
@@ -262,6 +355,7 @@ async def create_order(order: OrderIn):
         "subtotal": convert(subtotal, code),
         "shipping": convert(shipping, code),
         "total": convert(total, code),
+        "user_id": user["id"] if user else None,
         "message": "ההזמנה התקבלה. ניצור קשר לאישור ותשלום לפני ההזמנה מהספק.",
     }
 

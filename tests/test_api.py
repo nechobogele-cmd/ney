@@ -13,7 +13,7 @@ client = TestClient(app)
 def test_health():
     res = client.get("/health")
     assert res.status_code == 200
-    assert res.json() == {"status": "ok", "service": "NEY", "version": "1.0.0"}
+    assert res.json() == {"status": "ok", "service": "NEY", "version": "1.1.0"}
 
 
 def test_homepage():

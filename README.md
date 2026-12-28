@@ -73,7 +73,11 @@
   - `POST /orders` — יצירת הזמנה (SQLite), מחזיר מספר הזמנה `NEY-XXXXXX`,
     משלוח חינם מעל ₪500, אחרת ₪39
   - `GET /orders/{id}` — שליפת הזמנה
-- בלי סודות בקוד. קונפיגורציה מ-env: `NEY_DB_PATH`, `PORT`.
+  - `GET /auth/google/login` / `GET /auth/google/callback` — התחברות Google
+    (OAuth + PKCE); `GET /auth/me`, `POST /auth/logout`,
+    `GET /auth/me/orders` — ההזמנות שלי
+- בלי סודות בקוד. קונפיגורציה מ-env: `NEY_DB_PATH`, `PORT`,
+  `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SESSION_SECRET`, `APP_BASE_URL`.
 
 ## הרצה מקומית
 
@@ -141,3 +145,58 @@ python -m pytest -q
 - מוצר 16 (כוסות ויסקי): https://shopini.com/global/products/qVJM2ysew71rJ41v
 - מוצר 17 (שעון חכם טיטניום): https://consumer.huawei.com/pt/wearables/band7/specs/
 - מוצר 18 (קלאץ׳ ערב): https://mediahub.prettylittlething.com/m5055664882887_metallic%20gold_xl.jpeg
+
+
+## התחברות עם Google + האתרים המחוברים (2026-12-28)
+
+### התחברות Google
+
+באתר: כפתור "התחברות עם Google" בסרגל העליון (חשבון ורשימות), בניווט
+התחתון בטלפון (חשבון) ובמקטע "האתרים המחוברים". אחרי התחברות מופיעים
+שם+תמונה, תפריט עם "ההזמנות שלי", מועדפים והתנתקות. הזמנה שמבוצעת
+כשמחוברים משויכת למשתמש ומופיעה ב"ההזמנות שלי". אפשר גם לקנות כאורח.
+בלי credentials הכפתור מציג "ההתחברות עם Google תופעל בקרוב"
+ו-`GET /auth/google/login` מחזיר 503 נקי — החנות ממשיכה לעבוד רגיל.
+
+**הפעלה מהטלפון (פעם אחת, בלי לשלוח סודות בצ'אט):**
+
+1. פתחו את Google Cloud Console, פרויקט **pacho-519019** (אותו פרויקט
+   של PACHO): https://console.cloud.google.com/apis/credentials?project=pacho-519019
+2. לחצו על הלקוח **Web client 1** (לקוח אינטרנט 1).
+3. ב"כתובות URI מורשות להפניה מחדש" (Authorized redirect URIs) לחצו
+   **+ הוסף URI** והדביקו בדיוק:
+   `https://ney-u6cn.onrender.com/auth/google/callback`
+   (לא למחוק את הכתובת של PACHO שכבר שם!) ואז **שמור**.
+4. באותו מסך, לחצו על סמל ה-ⓘ והעתיקו את **מזהה הלקוח** (Client ID,
+   מסתיים ב-`.apps.googleusercontent.com`) ואת **סוד הלקוח**
+   (Client Secret) — לא לשלוח אותם בצ'אט, רק להדביק ב-Render.
+5. פתחו את Render, שירות **ney** → **Environment** → **Edit**,
+   והוסיפו/עדכנו שורה-שורה:
+   - `GOOGLE_CLIENT_ID` = מזהה הלקוח שהעתקתם
+   - `GOOGLE_CLIENT_SECRET` = סוד הלקוח שהעתקתם
+   - `SESSION_SECRET` = מחרוזת ארוכה שתמציאו (או הערך שכבר נוצר)
+   - `APP_BASE_URL` = `https://ney-u6cn.onrender.com`
+6. לחצו **Save, rebuild, and deploy**, חכו דקה, פתחו את
+   https://ney-u6cn.onrender.com ולחצו "התחברות עם Google" —
+   אמור להיפתח מסך בחירת חשבון של Google, ואחריו השם שלכם בסרגל העליון.
+
+אבטחה: OAuth 2.0/OIDC עם state + PKCE (S256), אימות id_token מול Google
+(aud/iss/exp/sub), session cookie חתום HMAC, httpOnly, SameSite=Lax,
+Secure ב-https, 30 יום. סודות רק ב-env של Render, אף פעם לא בקוד ולא בצ'אט.
+
+### האתרים המחוברים לחנות
+
+מקטע "האתרים המחוברים" באתר + קישורים בפוטר ובסרגל הקטגוריות:
+
+- **ספקים:** Amazon, Temu, AliExpress, Global Luxury — קישור לחנות הספק,
+  ובכל מוצר תג ספק וקישור "צפה אצל הספק".
+- **וואטסאפ העסק:** 055-952-2534 (כפתור צף, צור קשר, הזמנה לספק).
+- **רשתות חברתיות:** Instagram, TikTok, YouTube, Facebook, Telegram,
+  Threads — הכרטיסים מוכנים באתר, אבל **הכתובות עדיין ריקות** כי עוד
+  אין חשבונות אמיתיים של NEY (לא ממציאים חשבונות). כשיהיו, ממלאים את
+  הכתובות ב-`SOCIAL_LINKS` בתחילת הסקריפט ב-`app/static/index.html`,
+  למשל `instagram: "https://instagram.com/ney.store"` — והכרטיס והפוטר
+  יתעדכנו אוטומטית. עד אז הכרטיס מציג "החשבון של NEY יתווסף בקרוב".
+- **שיתוף מוצר:** בחלון מוצר כפתורי שיתוף לוואטסאפ, טלגרם ופייסבוק
+  והעתקת קישור (`https://ney-u6cn.onrender.com/?product={id}` פותח
+  את המוצר ישירות).

@@ -112,7 +112,7 @@ def test_google_flow_with_mock_and_my_orders(monkeypatch):
     assert me["user"]["picture"] == "https://example.com/p.jpg"
 
     order = client.post("/orders", json={
-        "customer_name": "Nacho Test", "phone": "0559522534",
+        "customer_name": "Nacho Test", "phone": "0501234567",
         "email": "nacho@example.com", "city": "תל אביב",
         "address": "דיזנגוף 100",
         "items": [{"product_id": 18, "quantity": 1}],
@@ -137,6 +137,10 @@ def test_homepage_has_google_and_connected_sites():
     assert res.status_code == 200
     for text in ("התחברות עם Google", "האתרים המחוברים", "Amazon", "Temu",
                  "AliExpress", "Instagram", "TikTok", "YouTube", "Facebook",
-                 "Telegram", "Threads", "055-952-2534", "ההזמנות שלי",
+                 "Telegram", "Threads", "+251 92 270 9756", "ההזמנות שלי",
                  "שתפו", "צפה אצל הספק"):
         assert text in res.text, text
+    # המספר הישראלי הישן הושמד — נשאר רק האתיופי
+    assert "055" + "9522534" not in res.text
+    assert "972" + "559522534" not in res.text
+    assert "+251 92 270 9756" in res.text

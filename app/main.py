@@ -26,7 +26,7 @@ from app.regions import (COUNTRIES, client_ip, convert, detect_country,
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
 
-app = FastAPI(title="NEY — חנות יוקרה דיגיטלית", version="1.1.0")
+app = FastAPI(title="NEY — חנות יוקרה דיגיטלית", version="1.1.1")
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
@@ -103,7 +103,7 @@ async def home() -> FileResponse:
 
 @app.get("/health")
 async def health() -> dict:
-    return {"status": "ok", "service": "NEY", "version": "1.1.0"}
+    return {"status": "ok", "service": "NEY", "version": "1.1.1"}
 
 
 def current_user(request: Request) -> dict | None:
